@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" href="data:image/x-icon;,">
+<title>Department Student Portal</title>
+<meta name="portal-version" content="HOD-message-dashboard-v5-filters-marks-average-fixed-v7">
+<style>
+:root{--brand:#2457c5;--brand-light:#3978e8;--ink:#17243b;--muted:#66748b;--bg:#f3f6fc;--line:#e4eaf3;--shadow-sm:0 4px 14px rgba(18,32,58,0.05);--shadow-md:0 10px 26px rgba(18,32,58,0.09)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,"Segoe UI",Arial,sans-serif}
+body{background:var(--bg);min-height:100vh;color:var(--ink)}
+
+/* Login Page with Single College1 Image & College Text (No Blue Tint) */
+.login-page{position:relative;min-height:100svh;display:flex;justify-content:center;align-items:center;gap:clamp(28px,5vw,72px);padding:28px 18px;overflow:hidden;background:#121212}
+.login-bg-slideshow{position:absolute;inset:0;z-index:0}
+.login-bg-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease-in-out;transform:scale(1.02);filter:none}
+.login-bg-slide.active{opacity:1}
+.login-bg-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,12,0.58) 0%,rgba(10,10,12,0.38) 55%,rgba(10,10,12,0.52) 100%);z-index:1;pointer-events:none}
+
+.portal-visual{position:relative;z-index:2;width:min(560px,48vw);color:#fff}
+.campus-care-brand{display:inline-flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(101,227,194,0.20),rgba(57,120,232,0.24));border:1px solid rgba(101,227,194,0.45);backdrop-filter:blur(8px);box-shadow:0 10px 28px rgba(0,0,0,0.28)}
+.campus-care-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#65e3c2,#3978e8);color:#0b1b36;display:grid;place-items:center;font-size:18px;font-weight:900;box-shadow:0 4px 12px rgba(101,227,194,0.35)}
+.campus-care-text{font-size:clamp(22px,2.4vw,32px);font-weight:900;letter-spacing:3px;line-height:1;background:linear-gradient(90deg,#ffffff 0%,#9beee0 55%,#7cb3ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.portal-visual h2{font-size:clamp(26px,3.1vw,40px);line-height:1.15;margin:12px 0 14px;color:#fff;font-weight:900;text-shadow:0 4px 18px rgba(0,0,0,0.45)}
+.portal-visual h2 span{color:#ffffff}
+.visual-copy{max-width:480px;color:#f1f5f9;font-size:15px;line-height:1.7;text-shadow:0 2px 10px rgba(0,0,0,0.45)}
+.visual-feature-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.visual-feature-row span{font-size:11.5px;font-weight:700;color:#fff;padding:8px 13px;border-radius:20px;background:rgba(255,255,255,0.14);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.22)}
+
+.login-box{position:relative;z-index:2;overflow:visible;width:min(420px,100%);padding:36px 32px;border-radius:22px;background:rgba(255,255,255,0.97);box-shadow:0 24px 60px rgba(0,0,0,0.45)}
+.login-box img.logo{display:block;width:82px;height:82px;object-fit:contain;margin:0 auto 14px;padding:8px;border-radius:20px;background:#eef4ff}
+.login-box h1{text-align:center;color:#142c52;font-size:20px;font-weight:800;margin-bottom:6px}
+.subtitle{text-align:center;color:var(--muted);font-size:14px;margin-bottom:22px}
+.form-group{margin-bottom:16px}.form-group label{display:block;margin-bottom:6px;font-size:13px;font-weight:700;color:#263b5c}
+.form-group input,.custom-role-trigger{width:100%;height:45px;padding:11px 14px;border:1px solid #d5dfed;border-radius:10px;font-size:14px;background:#fcfdff;color:var(--ink);outline:none}
+.role-picker-group{position:relative;z-index:20}.role-picker-group>#loginRole{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.custom-role-picker{position:relative;width:100%}.custom-role-trigger{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;text-align:left}
+.custom-role-arrow{margin-left:auto;color:#71819a}
+.custom-role-menu{display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:9999;background:#fff;border:1px solid #d5dfed;border-radius:11px;padding:5px;box-shadow:0 14px 30px rgba(23,53,97,0.18)}
+.custom-role-menu.open{display:flex;flex-direction:column;gap:2px;z-index:9999}
+.custom-role-option{width:100%;border:0;background:#fff;color:var(--ink);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:9px;text-align:left;font-weight:600;font-size:14px;cursor:pointer}
+.custom-role-option:hover,.custom-role-option.selected{background:#eef5ff;color:var(--brand)}
+.login-role-note{font-size:12px;color:var(--muted);margin:4px 0 16px}
+.login-btn{width:100%;height:46px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--brand),#5148d8);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+.error-message{display:none;margin-top:14px;padding:11px;background:#ffe5e5;color:#c00000;border-radius:9px;text-align:center;font-size:13px}
+.portal-notice{margin-bottom:14px;padding:12px 15px;border-radius:11px;border:1px solid #f5c2c7;background:#f8d7da;color:#842029;font-size:13.5px;font-weight:600}
+
+#dashboard,#adminDashboard{display:none;background:var(--bg);min-height:100vh}
+.role-dashboard{display:none;background:var(--bg);min-height:100vh}
+.role-dashboard.active-role-dashboard{display:block!important}
+.navbar{height:62px;padding:0 clamp(16px,4vw,36px);background:#fff;color:var(--ink);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:80}
+.navbar h2{font-size:18px;font-weight:700}.logout-btn{background:#f5f8fc;color:#2b3a55;border:1px solid #d8e1ee;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:600;cursor:pointer}
+.main-container,#hodHomeView,#hodDetailView{width:100%;max-width:1220px;margin:0 auto;padding:26px 20px 48px}
+.welcome-card,.admin-welcome-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:18px;box-shadow:var(--shadow-sm);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.welcome-card h1,.admin-welcome-card h1{font-size:22px;font-weight:700;margin-bottom:4px}.welcome-card p,.admin-welcome-card p{font-size:13.5px;color:var(--muted)}
+.admin-badge,.role-pill{display:inline-block;padding:6px 12px;border-radius:999px;background:#edf3ff;color:var(--brand);font-size:11.5px;font-weight:700}
+.section-title{font-size:17px;font-weight:700;margin:0 0 16px;text-align:center}
+#departmentModules .module-grid,.faculty-cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#adminDashboard .dashboard-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+
+/* Neat Box Cards Layout for Parent Dashboard */
+.parent-dashboard-box{max-width:1040px;margin:0 auto 28px;padding:26px 24px 30px;background:#ffffff;border:1.5px solid #dbe4f1;border-radius:20px;box-shadow:var(--shadow-sm)}
+.parent-box-stack{display:flex;flex-direction:column;gap:18px;max-width:940px;margin:0 auto}
+.parent-box-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.parent-neat-card{background:#ffffff;border:1.5px solid #d5dfed;border-radius:16px;padding:20px 22px;box-shadow:0 6px 18px rgba(18,32,58,0.06);transition:transform .18s ease,box-shadow .18s ease}
+.parent-neat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.parent-neat-card-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #e9eff7}
+.parent-neat-card-title{display:flex;align-items:center;gap:10px}
+.parent-neat-icon{width:34px;height:34px;border-radius:10px;background:#eef3fc;color:var(--brand);display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.parent-neat-card-header h2{font-size:16.5px;font-weight:700;color:var(--ink);margin:0}
+.parent-card-item{background:#f8fafe;border:1px solid #e4ecf7;border-radius:11px;padding:11px 14px;margin-bottom:9px;font-size:13.5px;line-height:1.45}
+.parent-card-item:last-child{margin-bottom:0}
+@media(max-width:760px){.parent-box-grid{grid-template-columns:1fr}}
+
+.role-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.role-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.module-card,.dashboard-shortcut,.faculty-feature-card{height:152px;min-height:152px;padding:20px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.module-card:hover,.dashboard-shortcut:hover,.faculty-feature-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.module-icon,.shortcut-icon,.faculty-card-icon{width:46px;height:46px;border-radius:12px;background:#eef3fc;color:var(--brand);display:grid;place-items:center;font-size:23px;margin:0 auto 12px}
+.module-card h3,.dashboard-shortcut strong,.faculty-feature-card h3{font-size:18px;font-weight:800;margin:0}
+.module-card small,.faculty-feature-card small{margin-top:6px;font-size:12px;color:var(--muted);font-weight:600}
+.student-card,.module-page-card,.profile-section,.admin-card,.role-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow-sm);margin-bottom:20px}
+.profile-section-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.module-page-header,.admin-section-header,.student-detail-topbar,.hod-detail-topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.fine-add-mini-box{background:#f8faff;border:1px solid #d5dfed;border-radius:12px;padding:14px 16px;margin-bottom:16px;max-width:780px}
+.fine-add-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.filter-bar-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:14px}
+.back-btn{background:transparent;color:var(--brand);border:none;padding:4px 2px;font-size:13.5px;font-weight:700;cursor:pointer}
+.save-btn,.page-add-btn,.add-btn,.view-btn,.open-btn,.role-btn{border:0;border-radius:9px;padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none;display:inline-block}
+.page-add-btn,.add-btn,.role-btn.success,.admin-approve-btn{background:#16805c;color:#fff}
+.role-btn.secondary{background:#eef3fc;color:var(--brand)}.role-btn.danger,.admin-reject-btn{background:#c92a2a;color:#fff}
+.admin-action-btn{border:0;padding:7px 12px;border-radius:7px;color:#fff;cursor:pointer;font-weight:600;margin:2px;font-size:12.5px}.admin-view-btn{background:var(--brand)}
+.admin-card input,.admin-card textarea,.admin-card select,.role-input,.role-select-box,.role-textarea{width:100%;padding:11px 12px;border:1px solid #d5dfed;border-radius:9px;background:#fcfdff;font-size:13.5px;color:var(--ink);margin-bottom:12px}
+.admin-table-wrap{overflow-x:auto}.admin-table{width:100%;border-collapse:collapse}
+.admin-table th,.admin-table td{padding:12px 14px;border-bottom:1px solid #e6e8ef;text-align:left;font-size:13.5px}
+.admin-table th{background:#f6f8fc;color:#394862;font-size:12px;font-weight:700;text-transform:uppercase}
+.profile-header{background:linear-gradient(135deg,#1d4ed8,#4f46e5);color:#fff;padding:26px;border-radius:16px;margin-bottom:20px}
+.photo-area{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.profile-photo,.photo-placeholder{width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,0.4);background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:40px}
+.profile-grid,.admin-profile-grid,.faculty-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.profile-item,.admin-profile-item,.faculty-detail-box,.role-stat{background:#f8fafe;border:1px solid #e9eef6;padding:14px 16px;border-radius:11px}
+.profile-item strong,.admin-profile-item strong,.faculty-detail-box small,.role-stat small{display:block;color:#7a879c;font-size:11.5px;font-weight:700;text-transform:uppercase;margin-bottom:5px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.gallery-item{background:#f8fafe;border:1px solid #e9eef6;padding:12px;border-radius:12px}.gallery-item img{width:100%;height:170px;object-fit:cover;border-radius:8px;filter:none}
+.file-list,.data-list{display:flex;flex-direction:column;gap:10px}.file-item,.admin-list-card,.announcement-card,.leave-card{background:#f8fafe;border:1px solid #e9eef6;padding:15px 18px;border-radius:12px}
+.file-item,.leave-header,.announcement-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.file-info{display:flex;align-items:center;gap:12px}.file-icon{font-size:28px}.empty-text{color:var(--muted);font-size:13.5px}
+.leave-status{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.status-pending{background:#fff3cd;color:#856404}.status-faculty{background:#e7f0ff;color:#1d4ed8}.status-approved{background:#d1e7dd;color:#0f5132}.status-rejected{background:#f8d7da;color:#842029}.status-paid{background:#d1e7dd;color:#0f5132}
+.leave-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.leave-track-card{background:#fff;border:1px solid #dbe4f1;border-left:5px solid #f59e0b;border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+.leave-track-card.state-pending{border-left-color:#f59e0b}
+.leave-track-card.state-faculty{border-left-color:#2457c5}
+.leave-track-card.state-approved{border-left-color:#16805c}
+.leave-track-card.state-rejected{border-left-color:#c92a2a}
+.leave-track-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px;font-size:12.5px;color:var(--muted)}
+.leave-reason-box{background:#f8fafe;border:1px solid #e6edf7;border-radius:10px;padding:10px 13px;font-size:13.5px;margin-bottom:14px;color:var(--ink)}
+.leave-stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.leave-step-card{background:#f8fafe;border:1.5px solid #e2e8f2;border-radius:12px;padding:11px 12px;display:flex;align-items:flex-start;gap:10px}
+.leave-step-card.done{background:#eefaf4;border-color:#a7e3c5}
+.leave-step-card.active{background:#eef4ff;border-color:#93b7ff;box-shadow:0 3px 10px rgba(36,87,197,0.10)}
+.leave-step-card.rejected{background:#fff2f2;border-color:#f3b5b5}
+.leave-step-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0;background:#e4eaf3;color:#526178}
+.leave-step-card.done .leave-step-dot{background:#16805c;color:#fff}
+.leave-step-card.active .leave-step-dot{background:#2457c5;color:#fff}
+.leave-step-card.rejected .leave-step-dot{background:#c92a2a;color:#fff}
+.leave-step-body strong{display:block;font-size:12.5px;font-weight:700;color:var(--ink)}
+.leave-step-body small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.35}
+.leave-note-alert{margin-top:10px;padding:9px 12px;border-radius:9px;background:#fff5f5;border:1px solid #f5c2c7;color:#842029;font-size:12.5px}
+.events-calendar-tabs,.faculty-subtabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.calendar-tab,.faculty-subtab{border:1px solid #d5dfed;border-radius:9px;padding:9px 15px;cursor:pointer;background:#f8fafe;color:#2b3a55;font-weight:600;font-size:13px}
+.calendar-tab.active,.faculty-subtab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.calendar-empty-card,.achievement-empty-card,.announcement-empty-card{text-align:center;padding:36px 20px;border:1px solid #e9eef6;border-radius:14px;background:#f8fafe}
+.calendar-empty-icon,.achievement-empty-icon,.announcement-empty-icon{font-size:40px;margin-bottom:8px}
+.directory-filters,.marks-input-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:14px}
+.leave-count-badge{display:inline-block;padding:6px 12px;border-radius:999px;background:#fff3cd;color:#856404;font-weight:700;font-size:12px}
+.modal,.birthday-wish-modal{display:none;position:fixed;inset:0;background:rgba(15,28,56,0.58);justify-content:center;align-items:center;z-index:1000;padding:20px}
+.modal-box,.birthday-wish-dialog{width:min(540px,100%);max-height:88vh;overflow-y:auto;background:#fff;padding:26px;border-radius:18px}
+.modal-box.wide{width:min(820px,100%)}
+.summary-cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}
+.summary-card{background:#f8fafe;border:1.5px solid #dbe4f1;border-radius:14px;padding:14px 16px}
+.summary-card small{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;color:#66748b;margin-bottom:5px}
+.summary-card strong{font-size:21px;font-weight:800;color:var(--ink)}
+.parent-report-box{background:#f8faff;border:1.5px solid #cfdcf1;border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.clickable-row{cursor:pointer;transition:background .15s ease}
+.clickable-row:hover{background:#eef4ff}
+.modal-box h2{font-size:19px;margin-bottom:16px}.modal-box label{display:block;margin-bottom:6px;font-weight:600;font-size:13px}
+.modal-box input,.modal-box textarea,.modal-box select{width:100%;padding:11px;margin-bottom:14px;border:1px solid #d5dfed;border-radius:9px;font-size:14px}
+.modal-buttons{display:flex;gap:10px}.cancel-btn{flex:1;padding:10px;border:0;border-radius:9px;background:#6c757d;color:#fff;font-weight:600;cursor:pointer}.modal-buttons .save-btn{flex:1}
+.birthday-student{background:#f8fafe;border:1px solid #e9eef6;padding:15px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wish-btn{border:0;background:linear-gradient(135deg,#e83e8c,#c2185b);color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px}
+.birthday-cards-section{background:#fff;border:1.5px solid #f4c7dc;border-radius:16px;padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow-sm)}
+.birthday-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.birthday-wish-card{background:linear-gradient(135deg,#fff7fb 0%,#ffffff 70%,#f4f7ff 100%);border:1.5px solid #f3c4dc;border-radius:14px;padding:16px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.birthday-wish-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.birthday-wish-card-top{display:flex;align-items:center;gap:12px}
+.birthday-cake-badge{width:44px;height:44px;border-radius:12px;background:#ffe4f1;color:#d63384;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.birthday-date-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#ffe8f3;color:#b81d69;font-size:11.5px;font-weight:700}
+.wish-preset-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.wish-preset-chip{border:1px solid #f1b8d4;background:#fff5fa;color:#a61e61;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.wish-preset-chip:hover{background:#ffe4f1}
+@media(max-width:960px){.portal-visual{display:none}#departmentModules .module-grid,.faculty-cards-grid,#adminDashboard .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#departmentModules .module-grid,.faculty-cards-grid,#adminDashboard .dashboard-shortcuts,.role-grid-2,.role-grid-3,.leave-stepper{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="loginPage" class="login-page">
+  <!-- Single college1 background image -->
+  <div class="login-bg-slideshow" id="loginBgSlideshow" aria-hidden="true">
+    <img class="login-bg-slide active" src="college1.jpeg" alt="">
+  </div>
+  <div class="login-bg-overlay"></div>
+
+  <!-- College Name & Campus Intro Text -->
+  <section class="portal-visual">
+    <div class="campus-care-brand"><span class="campus-care-icon">✦</span><span class="campus-care-text">CAMPUS CARE</span></div>
+    <h2>ADHI COLLEGE OF ENGINEERING AND TECHNOLOGY</h2>
+    <p class="visual-copy">Department of Information Technology — Empowering future innovators with smart academic access, real-time updates, and seamless campus connectivity.</p>
+    <div class="visual-feature-row">
+      <span>✦ Smart Campus</span>
+      <span>✦ Academic Excellence</span>
+      <span>✦ Digital Portal</span>
+    </div>
+  </section>
+
+  <!-- Login Card -->
+  <div class="login-box">
+    <img class="logo" src="logo.png" alt="Department Logo" onerror="this.style.display='none'">
+    <h1>DEPARTMENT OF INFORMATION TECHNOLOGY</h1>
+    <p class="subtitle">Login to continue</p>
+    <form id="loginForm">
+      <div class="form-group role-picker-group">
+        <label for="loginRoleDisplay">Login As</label>
+        <select id="loginRole" class="role-select" required aria-hidden="true" tabindex="-1">
+          <option value="STUDENT" selected>Student</option>
+          <option value="HOD">HOD</option>
+          <option value="FACULTY">Faculty</option>
+          <option value="PARENT">Parent</option>
+        </select>
+        <div class="custom-role-picker" id="customRolePicker">
+          <button type="button" class="custom-role-trigger" id="loginRoleDisplay">
+            <span>👤</span><span id="loginRoleText">Student</span><span class="custom-role-arrow">⌄</span>
+          </button>
+          <div class="custom-role-menu" id="customRoleMenu" role="listbox">
+            <button type="button" class="custom-role-option selected" data-role="STUDENT">👨‍🎓 <span>Student</span></button>
+            <button type="button" class="custom-role-option" data-role="HOD">👨‍💼 <span>HOD</span></button>
+            <button type="button" class="custom-role-option" data-role="FACULTY">👩‍🏫 <span>Faculty</span></button>
+            <button type="button" class="custom-role-option" data-role="PARENT">👨‍👩‍👧 <span>Parent</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="form-group"><label for="registerNo" id="collegeIdLabel">Register Number</label><input type="text" id="registerNo" placeholder="Example: 410124205023" required></div>
+      <div class="form-group"><label for="dateOfBirth">Date of Birth</label><input type="date" id="dateOfBirth" required></div>
+      <div class="login-role-note" id="loginRoleNote">Student: Enter Register Number and Date of Birth</div>
+      <button type="submit" class="login-btn" id="loginButton">Login</button>
+    </form>
+    <div id="errorMessage" class="error-message"></div>
+  </div>
+</div>
+
+<div id="dashboard">
+<nav class="navbar"><h2 id="portalNavbarHeading">🎓 Department Student Portal</h2><button class="logout-btn" onclick="logout()">Logout</button></nav>
+<div class="main-container">
+<div class="welcome-card student-welcome-top" id="studentWelcomeCard"><div><h1>Welcome, <span id="studentName">Student</span> 👋</h1><p>Department of Information Technology Student Portal</p></div><span class="role-pill">STUDENT</span></div>
+<div id="departmentModules">
+<div id="studentBirthdayCardsSection" style="display:none;"></div>
+<h2 class="section-title">Department Dashboard</h2><div class="module-grid">
+<div class="module-card" onclick="openStudentAnnouncements()"><div class="module-icon">📢</div><h3>Announcements</h3></div>
+<div id="birthdayDashboardCard" class="module-card" onclick="openBirthdayWishes()"><div class="module-icon">🎂</div><h3>Birthday Wishes</h3><small id="birthdayCardBadge">Today's Birthdays &amp; Wishes</small></div>
+<div class="module-card" onclick="openEventsCalendar()"><div class="module-icon">📅</div><h3>Events &amp; Calendar</h3></div>
+<div class="module-card" onclick="openStudentAchievements()"><div class="module-icon">🏆</div><h3>Student Achievements</h3></div>
+<div class="module-card" onclick="openStudentProfile()"><div class="module-icon">👤</div><h3>Student Profile</h3></div>
+<div class="module-card" onclick="openPhotoGalleryPage()"><div class="module-icon">🖼️</div><h3>Photo Gallery</h3></div>
+<div class="module-card" onclick="openInternalMarksPage()"><div class="module-icon">📊</div><h3>View Your Internal Marks</h3></div>
+<div class="module-card important" onclick="openStudyMaterials()"><div class="module-icon">📚</div><h3>Study Materials</h3></div>
+<div class="module-card" onclick="openLeaveManagementPage()"><div class="module-icon">🏖️</div><h3>Leave Management</h3></div>
+<div class="module-card important" onclick="openStudentFinePage()"><div class="module-icon">💳</div><h3>Student Fine</h3></div>
+<div class="module-card" onclick="openStudentAttendancePage()"><div class="module-icon">📅</div><h3>View Your Attendance</h3></div>
+<div class="module-card" onclick="openStudentQueriesPage()"><div class="module-icon">❓</div><h3>Student Queries</h3></div>
+</div></div>
+<div id="studentDetailView" style="display:none;">
+<div class="student-detail-topbar"><button class="back-btn" type="button" onclick="closeStudentModule()">← Back to Student Dashboard</button><h2 id="studentDetailTitle" style="margin:0;">Student Module</h2></div>
+<div id="studentProfile" class="student-detail-card" style="display:none;">
+<div class="profile-header"><div class="photo-area"><div id="profilePhotoContainer"><div class="photo-placeholder">👤</div></div><div><h1 id="profileName">Student Name</h1><p id="profileRegisterNo">Register Number</p></div></div></div>
+<div class="student-card"><h2>👤 Personal &amp; Academic Information</h2><div class="profile-grid"><div class="profile-item"><strong>Register Number</strong><span id="profileReg">-</span></div><div class="profile-item"><strong>Name</strong><span id="profileStudentName">-</span></div><div class="profile-item"><strong>Date of Birth</strong><span id="profileDob">-</span></div><div class="profile-item"><strong>Department</strong><span id="profileDepartment">-</span></div><div class="profile-item"><strong>Year</strong><span id="profileYear">-</span></div><div class="profile-item"><strong>Section</strong><span id="profileSection">-</span></div></div></div>
+<div class="profile-section"><div class="profile-section-header"><h3>🏆 Achievements</h3><button class="add-btn" type="button" onclick="openAddModal('achievement')">+ Add PDF</button></div><div id="achievementList" class="data-list"></div></div>
+<div class="profile-section"><div class="profile-section-header"><h3>🎯 Activities</h3><button class="add-btn" type="button" onclick="openAddModal('activity')">+ Add PDF</button></div><div id="activityList" class="data-list"></div></div>
+<div class="profile-section"><div class="profile-section-header"><h3>📜 Certificates</h3><button class="add-btn" type="button" onclick="openCertificateUpload()">+ Add Certificate</button></div><div id="certificateList" class="file-list"></div></div>
+<div class="profile-section"><div class="profile-section-header"><h3>💼 Internship / Placement</h3><button class="add-btn" type="button" onclick="openAddModal('internship')">+ Add PDF</button></div><div id="internshipList" class="data-list"></div></div>
+</div>
+<div id="photoGalleryPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><h2>🖼️ Photo Gallery</h2><p class="empty-text" style="margin-bottom:15px;">Department photos uploaded by the department/admin are shown here.</p><div id="galleryList" class="gallery-grid"></div></div></div>
+<div id="leaveManagementPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><div class="module-page-header"><div><h2>🏖️ Leave Management &amp; Track Your Leave</h2><p class="empty-text" style="margin:0;">Track your leave progress step-by-step: Applied → Faculty Review → HOD Approval.</p></div><button type="button" class="page-add-btn" onclick="openLeaveModal()">+ Apply Leave</button></div><div id="studentAlreadyAppliedBanner" style="margin-bottom:14px;"></div><div id="leaveTrackSummary" class="leave-summary-grid"></div><div class="filter-bar-row"><input id="studentLeaveSearch" type="search" class="role-input" placeholder="Search by reason or date..." oninput="renderStudentLeavesList()"><select id="studentLeaveFilter" class="role-select-box" onchange="renderStudentLeavesList()"><option value="">All Leaves</option><option value="PENDING">At Faculty (Pending)</option><option value="FACULTY_APPROVED">Faculty Approved (At HOD)</option><option value="APPROVED">HOD Approved</option><option value="RETURN_CHECK">Return Leave Check (Approved / Active)</option><option value="REJECTED">Rejected Leaves</option></select></div><div id="leaveList"></div></div></div>
+<div id="eventsCalendarPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><h2>📅 Events &amp; Calendar</h2><div class="events-calendar-tabs"><button type="button" class="calendar-tab active" onclick="showCalendarView()">📅 Calendar</button><button type="button" class="calendar-tab" onclick="showEventsView()">🎉 Events</button></div><div id="calendarView" class="events-calendar-view"></div><div id="eventsView" class="events-calendar-view" style="display:none;"><div id="studentEventsList"></div></div></div></div>
+<div id="studentAnnouncementsPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><h2>📢 Department Announcements</h2><p class="empty-text" style="margin-bottom:16px;">Important announcements and messages posted by Admin / HOD.</p><div id="studentAnnouncementsList" class="file-list"></div></div></div>
+<div id="studentAchievementsPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><h2>🏆 Department Achievements</h2><p class="empty-text" style="margin-bottom:16px;">Achievements uploaded by HOD will appear here.</p><div id="studentAchievementsList" class="data-list"></div></div></div>
+<div id="studyMaterialsPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><h2>📚 Study Materials</h2><p class="empty-text" style="margin-bottom:16px;">Notes, PDFs and department learning materials.</p><div id="studyMaterialsList" class="data-list"></div></div></div>
+<div id="internalMarksPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><h2>📊 Your Internal Marks</h2><p class="empty-text" style="margin-bottom:16px;">1st Internal (100), 2nd Internal (100), 3 Assignments (A1, A2, A3), marks allocation status, and average out of 50 marks.</p><div id="internalMarksContent" class="data-list"></div></div></div>
+<div id="studentFinePage" class="student-detail-card" style="display:none;"><div class="module-page-card"><div class="module-page-header"><div><h2>💳 Student Fine Details &amp; Payment</h2><p class="empty-text" style="margin:0;">View pending/paid fines and pay via Cash or UPI.</p></div><button type="button" class="role-btn secondary" onclick="loadMyStudentFines()">↻ Refresh</button></div><div id="studentFineSummary" class="role-grid-3" style="margin-bottom:16px;"></div><div id="studentFineContent" class="data-list"></div></div></div>
+<div id="studentAttendancePage" class="student-detail-card" style="display:none;"><div class="module-page-card"><div class="module-page-header"><div><h2>📅 View Your Attendance</h2><p class="empty-text" style="margin:0;">Your overall attendance percentage, present/absent count, and records.</p></div><button type="button" class="role-btn secondary" onclick="loadMyAttendance()">↻ Refresh</button></div><div id="studentAttendanceSummary" class="role-grid-3" style="margin-bottom:16px;"></div><div id="studentAttendanceContent" class="data-list"></div></div></div>
+<div id="studentQueriesPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><div class="module-page-header"><div><h2>❓ Student Queries &amp; Track Progress</h2><p class="empty-text" style="margin:0;">Track your query step-by-step: Student → Faculty → HOD → Solved &amp; Returned to You.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="role-btn secondary" onclick="loadMyStudentQueries()">↻ Refresh</button><button type="button" class="page-add-btn" onclick="openRaiseQueryModal()">+ Raise Query</button></div></div><div id="studentQuerySummary" class="leave-summary-grid"></div><div class="filter-bar-row"><input id="studentQuerySearch" type="search" class="role-input" placeholder="Search by subject, title or reply..." oninput="renderStudentQueriesList()"><select id="studentQueryFilter" class="role-select-box" onchange="renderStudentQueriesList()"><option value="">All Queries</option><option value="PENDING">Pending</option><option value="GOING">Going (In Progress / At HOD)</option><option value="SOLVED">Solved</option></select></div><div id="studentQueriesList"></div></div></div>
+<div id="birthdayWishesPage" class="student-detail-card" style="display:none;"><div class="module-page-card"><div class="module-page-header"><div><h2>🎂 Birthday Wishes</h2><p class="empty-text" style="margin:0;">Celebrate today's birthdays (matched by date &amp; month) and click a card to send your wish.</p></div><button type="button" class="role-btn secondary" onclick="loadBirthdayPageData()">↻ Refresh</button></div><div id="birthdayTodayPageCards" style="margin-bottom:22px;"></div><div class="role-grid-2"><div><h3 style="margin:0 0 10px;">💌 Wishes Received For Me</h3><div id="birthdayReceivedList" class="data-list"></div></div><div><h3 style="margin:0 0 10px;">💬 Replies to My Wishes</h3><div id="birthdayRepliesList" class="data-list"></div></div></div></div></div>
+</div>
+
+<div id="adminDashboard" style="display:none;">
+<div id="hodHomeView" style="padding:0;"><div class="welcome-card admin-welcome-card"><div><h1>Welcome, <span id="adminName">HOD</span> 👋</h1><p>Department of Information Technology HOD Console</p></div><span id="adminRoleBadge" class="admin-badge">HOD</span></div><h2 class="section-title">HOD Management Modules</h2><div class="dashboard-shortcuts">
+<div class="dashboard-shortcut" onclick="openHodPage('announcementComposerCard','📢 Messages')"><span class="shortcut-icon">📢</span><strong>Messages</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('adminEventComposerCard','📅 Events &amp; Calendar')"><span class="shortcut-icon">📅</span><strong>Events</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('adminAchievementCard','🏆 Student Achievements')"><span class="shortcut-icon">🏆</span><strong>Achievements</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('adminGalleryCard','🖼️ Photo Gallery')"><span class="shortcut-icon">🖼️</span><strong>Gallery</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('hodLeaveApprovalCard','🏖️ Leave Approval')"><span class="shortcut-icon">🏖️</span><strong>Leave Approval</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('adminStudyMaterialCard','📚 Study Materials')"><span class="shortcut-icon">📚</span><strong>Study Materials</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('hodStudentProfilesCard','👥 Student Profiles')"><span class="shortcut-icon">👥</span><strong>Students</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('hodStudentsSummaryCard','📊 Students Summary')"><span class="shortcut-icon">📋</span><strong>Students Summary</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('hodQueriesCard','❓ Student Queries')"><span class="shortcut-icon">❓</span><strong>Student Queries</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('hodTodayAttendanceCard','🗓️ Today Attendance')"><span class="shortcut-icon">🗓️</span><strong>Today Attendance</strong></div>
+<div class="dashboard-shortcut" onclick="openHodPage('hodInternalMarksCard','📊 Internal Marks')"><span class="shortcut-icon">📊</span><strong>Internal Marks</strong></div>
+</div></div>
+<div id="hodDetailView" class="hod-detail-view" style="display:none;padding:0;"><div class="hod-detail-topbar"><button class="back-btn" type="button" onclick="closeHodPage()">← Back to HOD Dashboard</button><h2 id="hodDetailTitle" style="margin:0;">HOD Module</h2></div></div>
+<div class="admin-grid hod-detail-grid">
+<section class="admin-card hod-detail-card" id="announcementComposerCard" style="display:none;"><h2>📢 Send Message to Students</h2><input id="adminAnnouncementTitle" type="text" maxlength="150" placeholder="Announcement / message title"><textarea id="adminAnnouncementMessage" rows="6" maxlength="5000" placeholder="Type your message to students..."></textarea><button class="save-btn" type="button" onclick="saveAdminAnnouncement()">💬 Send Message</button></section>
+<section class="admin-card hod-detail-card" id="adminEventComposerCard" style="display:none;"><h2 id="hodEventComposerTitle">📅 Add Event / Calendar</h2><label for="adminEventCategory">Publish To</label><select id="adminEventCategory" onchange="updateHodEventComposerUi()"><option value="EVENT">🎉 Events</option><option value="CALENDAR">📅 Calendar</option></select><input id="adminEventTitle" type="text" placeholder="Event title"><input id="adminEventDate" type="date"><input id="adminEventLocation" type="text" placeholder="Location"><textarea id="adminEventDescription" rows="4" placeholder="Event details"></textarea><input id="adminEventFile" type="file" accept=".pdf,application/pdf"><button id="hodEventSubmitBtn" class="save-btn" type="button" onclick="saveAdminEvent()">Add Event</button></section>
+<section class="admin-card hod-detail-card" id="adminAchievementCard" style="display:none;"><h2>🏆 Upload Student Achievement</h2><select id="adminAchievementStudent"><option value="">Select student</option></select><input id="adminAchievementTitle" type="text" placeholder="Achievement title"><textarea id="adminAchievementDescription" rows="4" placeholder="Achievement description"></textarea><input id="adminAchievementFile" type="file" accept="image/*,.pdf,application/pdf"><button class="save-btn" type="button" onclick="saveAdminAchievement()">Upload Achievement</button></section>
+<section class="admin-card hod-detail-card" id="adminGalleryCard" style="display:none;"><h2>🖼️ Upload Photo Gallery</h2><input id="adminGalleryTitle" type="text" placeholder="Photo title"><textarea id="adminGalleryDescription" rows="3" placeholder="Photo description"></textarea><input id="adminGalleryFile" type="file" accept="image/*"><button class="save-btn" type="button" onclick="saveAdminGallery()">Upload Photo</button></section>
+<section class="admin-card hod-detail-card" id="adminStudyMaterialCard" style="display:none;"><h2>📚 Upload Study Material</h2><input id="adminStudyMaterialTitle" type="text" placeholder="Material title / topic"><input id="adminStudyMaterialSubject" type="text" placeholder="Subject / Semester"><textarea id="adminStudyMaterialDescription" rows="3" placeholder="Short description"></textarea><input id="adminStudyMaterialFile" type="file" accept=".pdf,application/pdf"><button class="save-btn" type="button" onclick="saveAdminStudyMaterial()">Upload Study Material</button></section>
+<section class="admin-card hod-detail-card" id="hodInternalMarksCard" style="display:none;"><h2>📊 Enter Student Internal Marks (Out of 100 · 3 Assignments · Avg out of 45)</h2><label for="hodMarksStudent">Select Student</label><select id="hodMarksStudent" onchange="loadHodStudentMarks()"><option value="">Select student</option></select><label for="hodMarksSubject">Subject Name</label><input id="hodMarksSubject" type="text" maxlength="150" placeholder="Example: Java Programming"><div class="marks-input-grid"><div><label for="hodInternal1">Internal 1 (out of 100)</label><input id="hodInternal1" type="number" min="0" max="100" step="0.01"></div><div><label for="hodInternal2">Internal 2 (out of 100)</label><input id="hodInternal2" type="number" min="0" max="100" step="0.01"></div><div><label for="hodAssign1">Assignment 1 Marks</label><input id="hodAssign1" type="number" min="0" max="100" step="0.01"></div></div><div class="marks-input-grid"><div><label for="hodAssign2">Assignment 2 Marks</label><input id="hodAssign2" type="number" min="0" max="100" step="0.01"></div><div><label for="hodAssign3">Assignment 3 Marks</label><input id="hodAssign3" type="number" min="0" max="100" step="0.01"></div><div><label for="hodAssignment">Total / Combined Assignment</label><input id="hodAssignment" type="number" min="0" max="300" step="0.01"></div></div><div style="display:flex;gap:18px;margin-bottom:14px;"><label><input id="hodAssignmentGiven" type="checkbox"> Assignments Given (All 3)</label><label><input id="hodMarksAllocated" type="checkbox" checked> Marks Allocated</label></div><button class="save-btn" type="button" onclick="saveHodInternalMarks()">Save Internal Marks</button><div id="hodInternalMarksList" class="data-list" style="margin-top:16px;"></div></section>
+<section class="admin-card hod-detail-card" id="hodLeaveApprovalCard" style="display:none;"><div class="admin-section-header"><div><h2>🏖️ Leave Approval &amp; Return Leave Check</h2></div><div style="display:flex;align-items:center;gap:8px;"><button type="button" class="role-btn secondary" onclick="loadAdminLeaves()">↻ Refresh</button><span id="pendingLeaveCount" class="leave-count-badge">0 Pending</span></div></div><div id="hodLeaveSummaryStats" class="role-grid-3" style="margin-bottom:14px;"></div><div class="filter-bar-row"><input id="hodLeaveRegFilter" type="search" class="role-input" placeholder="Filter by Register Number / Name..." oninput="renderAdminLeavesList()"><select id="hodLeaveStatusFilter" class="role-select-box" onchange="renderAdminLeavesList()"><option value="">All Status</option><option value="PENDING">Pending / Not Approved</option><option value="APPROVED">Approved</option><option value="RETURN_CHECK">Return Leave Check</option><option value="REJECTED">Rejected</option></select></div><div id="adminLeaveList"></div></section>
+<section class="admin-card hod-detail-card" id="hodStudentProfilesCard" style="display:none;"><div class="admin-section-header"><div><h2>👥 Student Profiles</h2><p class="empty-text" style="margin:4px 0 0;">Click any student row or View Details to open full academic details.</p></div><button class="page-add-btn" type="button" onclick="loadAdminStudents()">Refresh</button></div><div class="directory-filters"><input id="hodStudentSearch" type="search" placeholder="Search student name / register number" oninput="filterHodStudents()"></div><div id="adminStudentList"></div></section>
+<section class="admin-card hod-detail-card" id="hodStudentsSummaryCard" style="display:none;"><div class="admin-section-header"><div><h2>📋 Students Summary &amp; Faculty → Parent Box</h2><p class="empty-text" style="margin:4px 0 0;">Overview cards of all students, faculty-submitted student details, and delivery to Parents.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><button class="page-add-btn" type="button" onclick="loadHodStudentsSummary()">↻ Refresh Summary</button></div></div><div id="hodStudentsSummaryCards" class="summary-cards-grid"></div><div class="parent-report-box"><div class="admin-section-header" style="margin-bottom:10px;"><div><h3 style="margin:0;">📬 Faculty → Parent Details Box</h3><p class="empty-text" style="margin:3px 0 0;">Student details sent by Faculty appear here. Send them to the Parent Portal.</p></div><span id="hodParentPendingBadge" class="leave-count-badge">0 Waiting</span></div><div id="hodParentReportsBox" class="data-list"></div><div style="margin-top:16px;padding-top:14px;border-top:1px solid #dbe4f1;"><h4 style="margin:0 0 10px;">✉️ Send Direct Student Summary to Parent</h4><div class="fine-add-mini-grid"><div><label for="hodDirectParentStudent">Student</label><select id="hodDirectParentStudent"><option value="">Select student</option></select></div><div><label for="hodDirectParentTitle">Title</label><input id="hodDirectParentTitle" type="text" placeholder="e.g., Monthly Progress Report"></div></div><textarea id="hodDirectParentMessage" rows="3" placeholder="Write student details/message to send directly to Parent..."></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;"><button type="button" class="save-btn" onclick="sendHodDirectParentMessage()">📤 Send to Parent</button></div></div></div><div class="directory-filters"><input id="hodSummarySearch" type="search" placeholder="Filter students summary by name / register number..." oninput="renderHodStudentsSummaryTable()"></div><div id="hodStudentsSummaryTable"></div></section>
+<section class="admin-card hod-detail-card" id="hodQueriesCard" style="display:none;"><div class="admin-section-header"><div><h2>❓ Student Queries (Forwarded by Faculty)</h2><p class="empty-text" style="margin:4px 0 0;">Review queries sent from Faculty, mark Going, or Solve and return response to Student.</p></div><button class="page-add-btn" type="button" onclick="loadHodQueries()">↻ Refresh</button></div><div id="hodQuerySummaryCards" class="summary-cards-grid"></div><div class="filter-bar-row"><input id="hodQuerySearch" type="search" class="role-input" placeholder="Search by student, register no, or title..." oninput="renderHodQueriesList()"><select id="hodQueryStatusFilter" class="role-select-box" onchange="renderHodQueriesList()"><option value="">All Queries</option><option value="GOING">Going (At HOD)</option><option value="SOLVED">Solved</option></select></div><div id="hodQueriesList" class="data-list"></div></section>
+<section class="admin-card hod-detail-card" id="hodTodayAttendanceCard" style="display:none;"><div class="admin-section-header"><div><h2>🗓️ Today Attendance &amp; Absent List</h2><p class="empty-text" style="margin:4px 0 0;">Daily attendance count and absent students list.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><input id="hodAttendanceDate" type="date" style="margin:0;width:auto;padding:8px 10px;" onchange="loadHodTodayAttendance()"><button class="page-add-btn" type="button" onclick="loadHodTodayAttendance()">↻ Refresh</button></div></div><div class="directory-filters" style="margin-bottom:14px;"><input id="hodAttendanceSearch" type="search" placeholder="Search absent student name / register number..." oninput="renderHodAbsentOnlyView()"></div><div id="hodAttendanceSummaryBoxes"></div></section>
+</div></div></div></div>
+
+<section id="facultyDashboard" class="role-dashboard">
+<nav class="navbar"><h2>👩‍🏫 Department Faculty Portal</h2><button class="logout-btn" type="button" onclick="logout()">Logout</button></nav>
+<div class="main-container"><div class="welcome-card"><div><h1>Welcome, <span id="facultyName">Faculty</span> 👋</h1><p>Department of Information Technology Faculty Console</p></div><span class="role-pill">FACULTY</span></div>
+<div id="facultyErrorBanner" class="portal-notice" style="display:none;"></div>
+<div id="facultyHomeView" style="padding:0;"><h2 class="section-title">Faculty Dashboard</h2><div class="faculty-cards-grid">
+<div class="faculty-feature-card" onclick="openFacultyView('facultyStudentsCard')"><span class="faculty-card-icon">👥</span><h3>My Students</h3><small>Profiles &amp; academic details</small></div>
+<div class="faculty-feature-card" onclick="openFacultyView('facultyAttendanceCard')"><span class="faculty-card-icon">📅</span><h3>Attendance</h3><small>Mark &amp; review daily attendance</small></div>
+<div class="faculty-feature-card" onclick="openFacultyView('facultyFineCard')"><span class="faculty-card-icon">💳</span><h3>Fine Add</h3><small>Assign &amp; manage student fines</small></div>
+<div class="faculty-feature-card" onclick="openFacultyView('facultyLeaveCard')"><span class="faculty-card-icon">🏖️</span><h3>Leave Requests</h3><small>Approve or reject student leaves</small></div>
+<div class="faculty-feature-card" onclick="openFacultyView('facultyMarksCard')"><span class="faculty-card-icon">📊</span><h3>Student Marks</h3><small>Internals &amp; assignment marks</small></div>
+<div class="faculty-feature-card" onclick="openFacultyView('facultyParentReportCard')"><span class="faculty-card-icon">📨</span><h3>Send to Parent</h3><small>Forward progress reports to HOD</small></div>
+<div class="faculty-feature-card" onclick="openFacultyView('facultyQueriesCard')"><span class="faculty-card-icon">❓</span><h3>Student Queries</h3><small>Reply, resolve, or escalate</small></div>
+</div></div>
+<div id="facultyDetailView" style="display:none;"><div class="student-detail-topbar"><button class="back-btn" type="button" onclick="closeFacultyView()">← Back to Faculty Dashboard</button><h2 id="facultyDetailTitle" style="margin:0;">Faculty Module</h2></div><div class="faculty-subtabs"><button type="button" class="faculty-subtab" data-card="facultyStudentsCard" onclick="openFacultyView('facultyStudentsCard')">My Students</button><button type="button" class="faculty-subtab" data-card="facultyAttendanceCard" onclick="openFacultyView('facultyAttendanceCard')">Attendance</button><button type="button" class="faculty-subtab" data-card="facultyFineCard" onclick="openFacultyView('facultyFineCard')">Fine Add</button><button type="button" class="faculty-subtab" data-card="facultyLeaveCard" onclick="openFacultyView('facultyLeaveCard')">Leave Requests</button><button type="button" class="faculty-subtab" data-card="facultyMarksCard" onclick="openFacultyView('facultyMarksCard')">Student Marks</button><button type="button" class="faculty-subtab" data-card="facultyParentReportCard" onclick="openFacultyView('facultyParentReportCard')">Send to Parent</button><button type="button" class="faculty-subtab" data-card="facultyQueriesCard" onclick="openFacultyView('facultyQueriesCard')">Student Queries</button></div>
+<div id="facultyStudentsCard" class="role-card" style="display:none;"><h2>👥 My Students</h2><div class="role-grid-3" style="margin-bottom:14px;"><input id="facultyStudentSearch" type="search" class="role-input" style="margin:0" placeholder="Filter by Register Number / Name..." oninput="renderFacultyStudentsList()"><select id="facultyStudentYearFilter" class="role-select-box" style="margin:0" onchange="renderFacultyStudentsList()"><option value="">All Years</option></select><select id="facultyStudentSectionFilter" class="role-select-box" style="margin:0" onchange="renderFacultyStudentsList()"><option value="">All Sections</option></select></div><div id="facultyStudentsList"></div><div id="facultyStudentDetailPanel" class="role-card" style="display:none;margin-top:16px;"><div class="admin-section-header"><h3 id="fDetailTitle" style="margin:0;">Student Details</h3><button type="button" class="role-btn secondary" onclick="document.getElementById('facultyStudentDetailPanel').style.display='none'">Close Details</button></div><div id="facultyStudentDetailBody"></div></div></div>
+<div id="facultyAttendanceCard" class="role-card" style="display:none;"><div class="admin-section-header"><div><h2>📅 Student Attendance</h2></div><input id="facultyAttendanceDate" type="date" class="role-input" style="max-width:180px;margin:0" onchange="loadFacultyAttendance()"></div><div class="filter-bar-row"><input id="facultyAttendanceRegFilter" type="search" class="role-input" placeholder="Filter by Register Number / Name..." oninput="renderFacultyAttendanceList()"><select id="facultyAttendanceStatusFilter" class="role-select-box" onchange="renderFacultyAttendanceList()"><option value="">All Status</option><option value="PRESENT">Present</option><option value="ABSENT">Absent</option><option value="NOT_MARKED">Not Marked</option></select></div><div id="facultyAttendanceList"></div><div id="facultyAttendanceBottomSummary" style="margin-top:18px;"></div></div>
+<div id="facultyFineCard" class="role-card" style="display:none;"><h2>💳 Fine Add</h2><div class="fine-add-mini-box"><div class="fine-add-mini-grid"><div><label for="facultyFineStudent">Student</label><select id="facultyFineStudent" class="role-select-box"><option value="">Select student</option></select></div><div><label for="facultyFineReason">Reason</label><input id="facultyFineReason" type="text" class="role-input" placeholder="Enter reason"></div><div><label for="facultyFineAmount">Amount (₹)</label><input id="facultyFineAmount" type="number" min="1" step="0.01" class="role-input" placeholder="₹ Amount"></div><div><button type="button" class="role-btn" style="width:100%;" onclick="addFacultyFineRecord()">+ Add Fine</button></div></div></div><div id="facultyFineSummaryStats" class="role-grid-3" style="margin-bottom:14px;"></div><div id="facultyFineList"></div></div>
+<div id="facultyLeaveCard" class="role-card" style="display:none;"><div class="admin-section-header"><div><h2>🏖️ Student Leave Requests &amp; Return Leave Check</h2></div><button type="button" class="role-btn secondary" onclick="loadFacultyLeaves()">↻ Refresh Leaves</button></div><div id="facultyLeaveSummaryStats" class="role-grid-3" style="margin-bottom:14px;"></div><div class="filter-bar-row"><input id="facultyLeaveRegFilter" type="search" class="role-input" placeholder="Filter by Register Number / Name..." oninput="renderFacultyLeavesList()"><select id="facultyLeaveStatusFilter" class="role-select-box" onchange="renderFacultyLeavesList()"><option value="">All Status</option><option value="PENDING">Pending</option><option value="APPROVED">Approved</option><option value="RETURN_CHECK">Return Leave Check</option><option value="REJECTED">Rejected</option></select></div><div id="facultyLeaveList"></div></div>
+<div id="facultyMarksCard" class="role-card" style="display:none;"><h2>📊 Enter / Update Student Marks (Out of 100 · 3 Assignments · Avg out of 45)</h2><label for="facultyMarksStudent">Select Student</label><select id="facultyMarksStudent" class="role-select-box" onchange="loadFacultyStudentMarks()"><option value="">Select student</option></select><label for="facultyMarksSubject">Subject Name</label><input id="facultyMarksSubject" type="text" class="role-input" maxlength="150"><div class="marks-input-grid"><div><label for="facultyInternal1">Internal 1 (out of 100)</label><input id="facultyInternal1" type="number" class="role-input" min="0" max="100" step="0.01"></div><div><label for="facultyInternal2">Internal 2 (out of 100)</label><input id="facultyInternal2" type="number" class="role-input" min="0" max="100" step="0.01"></div><div><label for="facultyAssign1">Assignment 1 Marks</label><input id="facultyAssign1" type="number" class="role-input" min="0" max="100" step="0.01"></div></div><div class="marks-input-grid"><div><label for="facultyAssign2">Assignment 2 Marks</label><input id="facultyAssign2" type="number" class="role-input" min="0" max="100" step="0.01"></div><div><label for="facultyAssign3">Assignment 3 Marks</label><input id="facultyAssign3" type="number" class="role-input" min="0" max="100" step="0.01"></div><div><label for="facultyAssignment">Total / Combined Assignment</label><input id="facultyAssignment" type="number" class="role-input" min="0" max="300" step="0.01"></div></div><div style="display:flex;gap:18px;margin-bottom:14px;"><label><input id="facultyAssignmentGiven" type="checkbox"> Assignments Given (All 3)</label><label><input id="facultyMarksAllocated" type="checkbox" checked> Marks Allocated</label></div><button type="button" class="role-btn success" onclick="saveFacultyStudentMarks()">Save Student Marks</button><div id="facultyMarksList" class="data-list" style="margin-top:16px;"></div></div>
+<div id="facultyParentReportCard" class="role-card" style="display:none;"><div class="admin-section-header"><div><h2>📨 Send Student Details to HOD &amp; Parent</h2><p class="empty-text" style="margin:3px 0 0;">Send attendance, marks &amp; progress details to the HOD box so HOD can forward them to the Parent.</p></div><button type="button" class="role-btn secondary" onclick="autofillFacultyParentSummary()">⚡ Auto-Fill Student Summary</button></div><label for="facultyParentStudent">Select Student</label><select id="facultyParentStudent" class="role-select-box"><option value="">Select student</option></select><label for="facultyParentTitle">Report Title</label><input id="facultyParentTitle" type="text" class="role-input" maxlength="200" placeholder="e.g., Academic &amp; Attendance Update"><label for="facultyParentMessage">Student Details / Message for Parent</label><textarea id="facultyParentMessage" class="role-textarea" rows="5" placeholder="Enter student attendance, marks, fine or conduct details to send via HOD to Parent..."></textarea><button type="button" class="role-btn success" onclick="submitFacultyParentMessage()">📤 Send to HOD Box (For Parent)</button><div style="margin-top:20px;"><h3 style="margin-bottom:10px;">📋 Sent Student Reports Status</h3><div id="facultyParentMessagesList" class="data-list"></div></div></div>
+<div id="facultyQueriesCard" class="role-card" style="display:none;"><div class="admin-section-header"><div><h2>❓ Student Queries</h2><p class="empty-text" style="margin:3px 0 0;">Mark queries Going, forward to HOD, or Solve and return reply directly to Student.</p></div><button type="button" class="role-btn secondary" onclick="loadFacultyQueries()">↻ Refresh Queries</button></div><div id="facultyQuerySummaryCards" class="summary-cards-grid"></div><div class="filter-bar-row"><input id="facultyQuerySearch" type="search" class="role-input" placeholder="Search by student, register no, or title..." oninput="renderFacultyQueriesList()"><select id="facultyQueryStatusFilter" class="role-select-box" onchange="renderFacultyQueriesList()"><option value="">All Status</option><option value="PENDING">Pending</option><option value="GOING">Going</option><option value="SOLVED">Solved</option></select></div><div id="facultyQueriesList" class="data-list"></div></div>
+</div></div></section>
+
+<section id="parentDashboard" class="role-dashboard">
+<nav class="navbar"><h2>👨‍👩‍👧 Department Parent Portal</h2><button class="logout-btn" type="button" onclick="logout()">Logout</button></nav>
+<div class="main-container"><div class="welcome-card"><div><h1>Welcome, <span id="parentName">Parent</span> 👋</h1><p>Department of Information Technology Parent Portal</p></div><span class="role-pill">PARENT</span></div>
+<div id="parentErrorBanner" class="portal-notice" style="display:none;"></div>
+<div class="parent-dashboard-box"><h2 class="section-title">Parent Overview Modules</h2><div class="parent-box-stack">
+<div id="parentWardCard" class="parent-neat-card"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">👤</span><h2>Student Overview</h2></div></div><div id="parentWardDetails"></div></div>
+<div id="parentSummaryCard" class="parent-neat-card" style="border-left:4px solid #16805c;"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">📋</span><h2>Student Summary (Faculty / HOD)</h2></div><span id="parentSummaryBadge" class="leave-count-badge" style="background:#eef4ff;color:#2457c5;">0 Reports</span></div><div id="parentSummaryStats" class="summary-cards-grid" style="margin-bottom:12px;"></div><div id="parentSummaryReportsBox"></div></div>
+<div class="parent-box-grid">
+<div class="parent-neat-card"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">📅</span><h2>Attendance Summary</h2></div></div><div id="parentAttendanceBox"></div></div>
+<div class="parent-neat-card"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">📊</span><h2>Internal Marks</h2></div></div><div id="parentMarksBox"></div></div>
+</div>
+<div class="parent-neat-card" style="border-left:4px solid var(--brand);"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">💳</span><h2>Your Child Fine</h2></div><span id="parentChildFineBadge" class="leave-count-badge">₹0.00 Pending</span></div><div id="parentChildFineBox"></div></div>
+<div class="parent-box-grid">
+<div class="parent-neat-card"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">🏖️</span><h2>Leave Requests</h2></div></div><div id="parentLeavesBox"></div></div>
+<div class="parent-neat-card"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">❓</span><h2>Student Queries</h2></div><span id="parentQueriesBadge" class="leave-count-badge">0 Queries</span></div><div id="parentQueriesBox"></div></div>
+</div>
+<div class="parent-neat-card"><div class="parent-neat-card-header"><div class="parent-neat-card-title"><span class="parent-neat-icon">💬</span><h2>Messages from Faculty &amp; HOD</h2></div></div><div id="parentMessagesBox"></div></div>
+</div></div></div></section>
+
+<div id="adminStudentProfileModal" class="modal" onclick="if(event.target===this)closeAdminStudentProfile()"><div class="modal-box wide"><div class="module-page-header"><h2>👤 Student Full Details</h2><button class="back-btn" type="button" onclick="closeAdminStudentProfile()">Close</button></div><div id="adminStudentProfileContent"></div></div></div>
+<div id="leaveRejectModal" class="modal"><div class="modal-box"><div class="module-page-header"><h2>❌ Reject Leave</h2><button class="back-btn" type="button" onclick="closeLeaveRejectModal()">Close</button></div><textarea id="hodRejectReason" rows="4" maxlength="1000" placeholder="Enter rejection reason..."></textarea><div class="modal-buttons"><button class="cancel-btn" type="button" onclick="closeLeaveRejectModal()">Cancel</button><button class="save-btn" style="background:#c92a2a;" type="button" onclick="confirmRejectLeave()">Reject Leave</button></div></div></div>
+<div id="addModal" class="modal"><div class="modal-box"><h2 id="modalTitle">Upload PDF</h2><label for="addTitle">Title / Name</label><input type="text" id="addTitle"><label for="addDescription">Description</label><textarea id="addDescription" rows="4"></textarea><label for="addPdfFile">Select PDF</label><input type="file" id="addPdfFile" accept="application/pdf,.pdf"><div class="modal-buttons"><button class="save-btn" type="button" onclick="saveAddedData()">Upload PDF</button><button class="cancel-btn" type="button" onclick="closeAddModal()">Cancel</button></div></div></div>
+<div id="certificateModal" class="modal"><div class="modal-box"><h2>📜 Add Certificate</h2><label for="certificateName">Certificate Name</label><input type="text" id="certificateName"><label for="certificateFile">Select Certificate PDF</label><input type="file" id="certificateFile" accept="application/pdf,.pdf"><div class="modal-buttons"><button class="save-btn" type="button" onclick="saveCertificate()">Upload</button><button class="cancel-btn" type="button" onclick="closeCertificateUpload()">Cancel</button></div></div></div>
+<div id="leaveModal" class="modal"><div class="modal-box"><h2>🏖️ Apply Leave</h2><label for="leaveType">Leave Type</label><select id="leaveType"><option value="Casual Leave">Casual Leave</option><option value="Medical Leave">Medical Leave</option><option value="On Duty">On Duty</option><option value="Emergency Leave">Emergency Leave</option></select><label for="leaveFrom">From Date</label><input type="date" id="leaveFrom"><label for="leaveTo">To Date</label><input type="date" id="leaveTo"><label for="leaveReason">Reason</label><textarea id="leaveReason" rows="4"></textarea><div class="modal-buttons"><button class="save-btn" type="button" onclick="saveLeave()">Apply Leave</button><button class="cancel-btn" type="button" onclick="closeLeaveModal()">Cancel</button></div></div></div>
+<div id="birthdayModal" class="modal"><div class="modal-box"><h2>🎂 Today's Birthdays 🎉</h2><div id="birthdayStudentList"></div><div class="modal-buttons" style="margin-top:16px;"><button class="cancel-btn" type="button" onclick="closeBirthdayModal()">Close</button></div></div></div>
+<div id="birthdayReceivedWishesModal" class="birthday-wish-modal" onclick="if(event.target===this)closeBirthdayReceivedWishes()"><div class="birthday-wish-dialog"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;"><h2>💌 Birthday Wishes Received</h2><button class="back-btn" type="button" onclick="closeBirthdayReceivedWishes()">Close</button></div><div id="birthdayReceivedWishList"></div></div></div>
+<div id="birthdayWishModal" class="modal" onclick="if(event.target===this)closeBirthdayWishModal()"><div class="modal-box"><div class="module-page-header"><h2>💌 Send Birthday Wish</h2><button class="back-btn" type="button" onclick="closeBirthdayWishModal()">Close</button></div><p id="birthdayReceiverName" class="empty-text" style="margin-bottom:10px;"></p><div class="wish-preset-row"><button type="button" class="wish-preset-chip" onclick="applyBirthdayWishPreset('Happy Birthday! Wishing you a fantastic year ahead! 🎉')">🎉 Fantastic Year</button><button type="button" class="wish-preset-chip" onclick="applyBirthdayWishPreset('Many more happy returns of the day! Stay blessed! 🎂✨')">🎂 Happy Returns</button><button type="button" class="wish-preset-chip" onclick="applyBirthdayWishPreset('Wishing you success, happiness, and great health on your birthday! 🌟')">🌟 Success &amp; Joy</button></div><textarea id="birthdayWishMessage" rows="4" placeholder="Write your birthday wish message..."></textarea><div class="modal-buttons"><button class="save-btn" style="background:#d63384;" type="button" onclick="sendBirthdayWish()">💌 Send Wish</button><button class="cancel-btn" type="button" onclick="closeBirthdayWishModal()">Cancel</button></div></div></div>
+<div id="payFineModal" class="modal"><div class="modal-box"><h2>💳 Pay Student Fine</h2><p id="payFineInfo" class="empty-text"></p><label for="finePaymentMethod">Select Payment Method</label><select id="finePaymentMethod" onchange="toggleUpiField()"><option value="UPI">UPI</option><option value="CASH">Cash</option></select><div id="upiDetailsBox"><label for="fineUpiId">UPI ID / Reference</label><input type="text" id="fineUpiId"></div><div id="cashDetailsBox" style="display:none;"><p class="empty-text">💵 Cash payment selected.</p></div><div class="modal-buttons"><button type="button" class="save-btn" onclick="confirmPayStudentFine()">Confirm &amp; Pay</button><button type="button" class="cancel-btn" onclick="closePayFineModal()">Cancel</button></div></div></div>
+<div id="raiseQueryModal" class="modal" onclick="if(event.target===this)closeRaiseQueryModal()"><div class="modal-box"><div class="module-page-header"><h2>❓ Raise Student Query</h2><button class="back-btn" type="button" onclick="closeRaiseQueryModal()">Close</button></div><label for="querySubject">Category / Subject</label><select id="querySubject"><option value="Academic">Academic</option><option value="Attendance">Attendance</option><option value="Internal Marks">Internal Marks</option><option value="Fine / Fee">Fine / Fee</option><option value="Leave / OD">Leave / OD</option><option value="General">General</option></select><label for="queryTitle">Query Title</label><input id="queryTitle" type="text" maxlength="200" placeholder="Brief summary of your query..."><label for="queryDescription">Query Details</label><textarea id="queryDescription" rows="4" placeholder="Describe your query clearly for Faculty &amp; HOD..."></textarea><div class="modal-buttons"><button type="button" class="save-btn" onclick="submitStudentQuery()">📤 Submit Query</button><button type="button" class="cancel-btn" onclick="closeRaiseQueryModal()">Cancel</button></div></div></div>
+
+<script>
+// Static college1.jpeg background (single image mode)
+let loggedStudent=null,loggedAdmin=null,loggedRole=null,currentAddType="",birthdayStudents=[],selectedBirthdayStudent=null,hodStudentsCache=[],adminLeavesCache=[],leaveRejectId=null,facultyStudentsCache=[],facultyAttendanceRecords={},facultyFinesCache=[],facultyLeavesCache=[],studentFinesCache=[],activeFineToPay=null,studentLeavesCache=[];
+const ASSIGNMENT_TICK_STORAGE_KEY="dept_portal_assignment_given_v1",ASSIGNMENT_DETAILS_STORAGE_KEY="dept_portal_assignments_3_v1";
+function getAssignmentTickMap(){try{const r=localStorage.getItem(ASSIGNMENT_TICK_STORAGE_KEY);return r?JSON.parse(r):{}}catch(e){return{}}}
+function getAssignmentDetailsMap(){try{const r=localStorage.getItem(ASSIGNMENT_DETAILS_STORAGE_KEY);return r?JSON.parse(r):{}}catch(e){return{}}}
+function saveAssignmentMeta(studentId,subject,meta){try{const m=getAssignmentDetailsMap();const k=String(studentId||"")+"::"+String(subject||"").trim().toLowerCase();m[k]={...(m[k]||{}),...meta};localStorage.setItem(ASSIGNMENT_DETAILS_STORAGE_KEY,JSON.stringify(m))}catch(e){}}
+function getAssignmentMeta(markRow,fallbackStudentId=""){const sid=markRow?.studentId??markRow?.student_id??fallbackStudentId;const subj=markRow?.subject??"";const k=String(sid||"")+"::"+String(subj||"").trim().toLowerCase();const st=getAssignmentDetailsMap()[k]||{};const a1=markRow?.assignment1??markRow?.assign1??st.a1??"";const a2=markRow?.assignment2??markRow?.assign2??st.a2??"";const a3=markRow?.assignment3??markRow?.assign3??st.a3??"";const allocated=typeof markRow?.marksAllocated==="boolean"?markRow.marksAllocated:(typeof markRow?.marks_allocated==="boolean"?markRow.marks_allocated:(typeof st.allocated==="boolean"?st.allocated:true));return{a1:a1??"",a2:a2??"",a3:a3??"",allocated}}
+function setAssignmentTick(studentId,subject,given){try{const m=getAssignmentTickMap();const k=String(studentId||"")+"::"+String(subject||"").trim().toLowerCase();m[k]=Boolean(given);localStorage.setItem(ASSIGNMENT_TICK_STORAGE_KEY,JSON.stringify(m))}catch(e){}}
+function resolveCombinedAssignment(a1Val,a2Val,a3Val,combinedVal){const h1=a1Val!==""&&a1Val!==null&&a1Val!==undefined;const h2=a2Val!==""&&a2Val!==null&&a2Val!==undefined;const h3=a3Val!==""&&a3Val!==null&&a3Val!==undefined;return(h1||h2||h3)?Number(a1Val||0)+Number(a2Val||0)+Number(a3Val||0):Number(combinedVal||0)}
+function computeAverageOutOf45(int1,int2,assign,assignMax=100){const i1=Math.max(0,Number(int1||0));const i2=Math.max(0,Number(int2||0));const aRaw=Math.max(0,Number(assign||0));const aNorm=assignMax>0?Math.min(1,aRaw/assignMax):0;return Number((((Math.min(1,i1/100)+Math.min(1,i2/100)+aNorm)/3)*45).toFixed(2))}
+function computeAverageOutOf50(int1,int2,assign){const i1=Math.max(0,Number(int1||0));const i2=Math.max(0,Number(int2||0));const a=Math.max(0,Number(assign||0));return Number((((Math.min(1,i1/100)+Math.min(1,i2/100)+Math.min(1,a/25))/3)*50).toFixed(2))}
+function escapeHtml(v){return v===null||v===undefined?"":String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;")}
+function escapeJsSingle(v){return escapeHtml(v).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
+async function adminRequest(url,options){const r=await fetch(url,{credentials:"same-origin",...(options||{})});let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.message||("Request failed (HTTP "+r.status+")"));return d}
+
+(function(){
+  const s = document.getElementById("loginRole");
+  const t = document.getElementById("loginRoleDisplay");
+  const m = document.getElementById("customRoleMenu");
+  const x = document.getElementById("loginRoleText");
+  if (!s || !t || !m || !x) return;
+
+  const ROLE_LABELS = {
+    STUDENT: "Student",
+    HOD: "HOD",
+    FACULTY: "Faculty",
+    PARENT: "Parent"
+  };
+
+  function applyRoleSelection(roleCode) {
+    const code = String(roleCode || "STUDENT").toUpperCase();
+    s.value = code;
+    x.textContent = ROLE_LABELS[code] || "Student";
+    m.querySelectorAll(".custom-role-option").forEach(opt => {
+      const optCode = String(opt.getAttribute("data-role") || "").toUpperCase();
+      opt.classList.toggle("selected", optCode === code);
+    });
+    s.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  t.addEventListener("click", function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    const willOpen = !m.classList.contains("open");
+    m.classList.toggle("open", willOpen);
+    t.classList.toggle("open", willOpen);
+  });
+
+  m.addEventListener("click", function(e) {
+    const btn = e.target.closest(".custom-role-option");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const chosen = btn.getAttribute("data-role") || "STUDENT";
+    applyRoleSelection(chosen);
+    m.classList.remove("open");
+    t.classList.remove("open");
+  });
+
+  document.addEventListener("click", function(e) {
+    if (!e.target.closest("#customRolePicker")) {
+      m.classList.remove("open");
+      t.classList.remove("open");
+    }
+  });
+
+  applyRoleSelection(s.value || "STUDENT");
+})();
+
+function updateLoginRoleText(){
+  const r=document.getElementById("loginRole"),l=document.getElementById("collegeIdLabel"),i=document.getElementById("registerNo"),n=document.getElementById("loginRoleNote");
+  if(!r||!l||!i||!n)return;
+  if(r.value==="STUDENT"){l.textContent="Register Number";i.placeholder="Example: 410124205023";n.textContent="Student: Enter your Register Number and Date of Birth"}
+  else if(r.value==="HOD"){l.textContent="HOD ID / Register Number";i.placeholder="Example: HOD001";n.textContent="HOD: Enter your HOD ID and Date of Birth"}
+  else if(r.value==="FACULTY"){l.textContent="Faculty ID";i.placeholder="Example: FAC001";n.textContent="Faculty: Enter your Faculty ID and Date of Birth"}
+  else{l.textContent="Parent ID";i.placeholder="Example: PAR001";n.textContent="Parent: Enter your Parent ID and Date of Birth"}
+}
+document.getElementById("loginRole")?.addEventListener("change",updateLoginRoleText);updateLoginRoleText();
+
+document.getElementById("loginForm").addEventListener("submit",async function(ev){
+  ev.preventDefault();
+  const role=String(document.getElementById("loginRole")?.value||"STUDENT").toUpperCase();
+  const collegeId=(document.getElementById("registerNo")?.value||"").trim();
+  const dobValue=(document.getElementById("dateOfBirth")?.value||"").trim();
+  const err=document.getElementById("errorMessage"),btn=document.getElementById("loginButton");
+  if(err)err.style.display="none";
+  if(!collegeId||!dobValue){if(err){err.textContent="Please enter ID / Register Number and Date of Birth.";err.style.display="block"}return}
+  if(btn){btn.disabled=true;btn.textContent="Logging in..."}
+  try{
+    const res=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:JSON.stringify({role,collegeId,dateOfBirth:dobValue})});
+    let data={};try{data=await res.json()}catch(parseErr){data={message:"Server returned invalid response (HTTP "+res.status+")"}}
+    if(!res.ok)throw new Error(data.message||("Login failed (HTTP "+res.status+")"));
+    const userObj=(data&&data.user)?data.user:data;
+    if(userObj&&typeof userObj==="object"){
+      localStorage.setItem("portalSession",JSON.stringify(userObj));
+    }
+    showDashboard(userObj);
+  }catch(e){
+    if(err){err.textContent=e.message||"Server connection failed.";err.style.display="block"}
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent="Login"}
+  }
+});
+
+function showDashboard(user){
+  try{
+    const u=(user&&user.user)?user.user:user;
+    if(!u||typeof u!=="object"){
+      const lp=document.getElementById("loginPage");
+      if(lp)lp.style.display="flex";
+      return;
+    }
+    loggedRole=String(u.role||"STUDENT").toUpperCase();
+    const lp=document.getElementById("loginPage");
+    if(lp){
+      lp.style.removeProperty("display");
+      lp.style.display="none";
+      lp.setAttribute("aria-hidden","true");
+    }
+    const db=document.getElementById("dashboard");
+    const ad=document.getElementById("adminDashboard");
+    const fb=document.getElementById("facultyDashboard");
+    const pb=document.getElementById("parentDashboard");
+    if(loggedRole==="FACULTY"||loggedRole==="PARENT"){
+      loggedStudent=null;
+      loggedAdmin=u;
+      if(db){db.style.removeProperty("display");db.style.display="none";}
+      if(ad){ad.style.removeProperty("display");ad.style.display="none";}
+      if(loggedRole==="FACULTY"){
+        if(pb){pb.style.removeProperty("display");pb.style.display="none";}
+        if(fb){
+          fb.removeAttribute("hidden");
+          fb.classList.add("active-role-dashboard");
+          fb.style.setProperty("display","block","important");
+          fb.style.visibility="visible";
+          fb.style.opacity="1";
+        }
+        const fn=document.getElementById("facultyName");
+        if(fn)fn.textContent=u.name||u.collegeId||"Faculty";
+        if(typeof closeFacultyView==="function")closeFacultyView();
+        if(typeof loadFacultyPortal==="function")loadFacultyPortal();
+      }else{
+        if(fb){fb.style.removeProperty("display");fb.style.display="none";}
+        if(pb){
+          pb.removeAttribute("hidden");
+          pb.classList.add("active-role-dashboard");
+          pb.style.setProperty("display","block","important");
+          pb.style.visibility="visible";
+          pb.style.opacity="1";
+        }
+        const pn=document.getElementById("parentName");
+        if(pn)pn.textContent=u.name||u.collegeId||"Parent";
+        if(typeof loadParentPortal==="function")loadParentPortal();
+      }
+      return;
+    }
+    if(fb)fb.style.display="none";
+    if(pb)pb.style.display="none";
+    if(db)db.style.display="block";
+    const mod=document.getElementById("departmentModules"),sw=document.getElementById("studentWelcomeCard"),nh=document.getElementById("portalNavbarHeading");
+    if(loggedRole==="HOD"){
+      loggedAdmin=u;
+      loggedStudent=null;
+      if(nh)nh.textContent="🎓 Department HOD Portal";
+      const an=document.getElementById("adminName");
+      if(an)an.textContent=u.name||"HOD";
+      const arb=document.getElementById("adminRoleBadge");
+      if(arb)arb.textContent="HOD";
+      if(ad)ad.style.display="block";
+      if(mod)mod.style.display="none";
+      const sdv=document.getElementById("studentDetailView");
+      if(sdv)sdv.style.display="none";
+      if(sw)sw.style.display="none";
+      if(typeof closeHodPage==="function")closeHodPage();
+      if(typeof loadAdminDashboardData==="function")loadAdminDashboardData();
+      return;
+    }
+    loggedStudent=u;
+    loggedAdmin=null;
+    if(nh)nh.textContent="🎓 Department Student Portal";
+    if(ad)ad.style.display="none";
+    if(mod)mod.style.display="block";
+    const sdv=document.getElementById("studentDetailView");
+    if(sdv)sdv.style.display="none";
+    if(sw)sw.style.display="flex";
+    const sn=document.getElementById("studentName");
+    if(sn)sn.textContent=u.name||"-";
+    checkTodaysBirthdays(false);
+  }catch(err){
+    console.error("showDashboard error:",err);
+    const lp=document.getElementById("loginPage");
+    if(lp){
+      lp.removeAttribute("aria-hidden");
+      lp.style.removeProperty("display");
+      lp.style.display="flex";
+    }
+  }
+}
+
+function showLoginView(){
+  localStorage.removeItem("portalSession");
+  loggedStudent=null;loggedAdmin=null;loggedRole=null;
+  ["dashboard","adminDashboard","facultyDashboard","parentDashboard"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){
+      el.classList.remove("active-role-dashboard");
+      el.style.removeProperty("display");
+      el.style.display="none";
+    }
+  });
+  const lp=document.getElementById("loginPage");
+  if(lp){
+    lp.removeAttribute("aria-hidden");
+    lp.style.removeProperty("display");
+    lp.style.display="flex";
+  }
+  const err=document.getElementById("errorMessage");
+  if(err){err.textContent="";err.style.display="none";}
+  document.getElementById("loginForm")?.reset();
+  const roleSelect=document.getElementById("loginRole");
+  const roleText=document.getElementById("loginRoleText");
+  if(roleSelect&&roleText){
+    const code=String(roleSelect.value||"STUDENT").toUpperCase();
+    const labels={STUDENT:"Student",HOD:"HOD",FACULTY:"Faculty",PARENT:"Parent"};
+    roleText.textContent=labels[code]||"Student";
+    document.querySelectorAll("#customRoleMenu .custom-role-option").forEach(opt=>{
+      opt.classList.toggle("selected",String(opt.getAttribute("data-role")||"").toUpperCase()===code);
+    });
+  }
+  updateLoginRoleText();
+}
+
+async function logout(){
+  try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin"})}catch(e){}
+  showLoginView();
+}
+
+async function resetToLoginOnLoad(){
+  showLoginView();
+  try{await fetch("/api/auth/logout",{method:"POST",credentials:"same-origin"})}catch(e){}
+}
+
+window.addEventListener("DOMContentLoaded",()=>{
+  resetToLoginOnLoad();
+});
+window.addEventListener("pageshow",(ev)=>{
+  if(ev.persisted){
+    resetToLoginOnLoad();
+  }
+});
+
+function openStudentModule(id,title){if(!loggedStudent){alert("Please login first.");return}document.getElementById("departmentModules").style.display="none";const det=document.getElementById("studentDetailView");det.querySelectorAll(".student-detail-card").forEach(el=>el.style.display="none");const t=document.getElementById(id);if(t)t.style.display="block";document.getElementById("studentDetailTitle").textContent=title||"Student Module";det.style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
+function closeStudentModule(){const det=document.getElementById("studentDetailView");det.querySelectorAll(".student-detail-card").forEach(el=>el.style.display="none");det.style.display="none";document.getElementById("departmentModules").style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
+
+function openAddModal(type){if(!loggedStudent)return;currentAddType=type||"achievement";const titles={achievement:"Upload Achievement PDF",activity:"Upload Activity PDF",internship:"Upload Internship PDF"};document.getElementById("modalTitle").textContent=titles[currentAddType]||"Upload PDF";document.getElementById("addTitle").value="";document.getElementById("addDescription").value="";document.getElementById("addPdfFile").value="";document.getElementById("addModal").style.display="flex"}
+function closeAddModal(){currentAddType="";document.getElementById("addModal").style.display="none"}
+async function saveAddedData(){if(!loggedStudent)return;const title=document.getElementById("addTitle").value.trim(),description=document.getElementById("addDescription").value.trim(),file=document.getElementById("addPdfFile").files[0];if(!title||!file){alert("Please enter a title and select a PDF file.");return}const fd=new FormData();fd.append("studentId",loggedStudent.id);fd.append("type",currentAddType);fd.append("title",title);fd.append("description",description);fd.append("file",file);try{await adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/profile-items",{method:"POST",body:fd});closeAddModal();await loadExistingStudentData();alert("Uploaded successfully.")}catch(e){alert(e.message||"Unable to upload file.")}}
+
+function openCertificateUpload(){if(!loggedStudent)return;document.getElementById("certificateName").value="";document.getElementById("certificateFile").value="";document.getElementById("certificateModal").style.display="flex"}
+function closeCertificateUpload(){document.getElementById("certificateModal").style.display="none"}
+async function saveCertificate(){if(!loggedStudent)return;const title=document.getElementById("certificateName").value.trim(),file=document.getElementById("certificateFile").files[0];if(!title||!file){alert("Please enter certificate name and select a PDF file.");return}const fd=new FormData();fd.append("title",title);fd.append("file",file);try{await adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/certificates",{method:"POST",body:fd});closeCertificateUpload();await loadCertificates();alert("Certificate uploaded.")}catch(e){alert(e.message||"Unable to upload certificate.")}}
+
+function openStudentAnnouncements(){openStudentModule("studentAnnouncementsPage","📢 Announcements");loadStudentAnnouncements()}
+function openStudentProfile(){openStudentModule("studentProfile","👤 Student Profile");const p=document.getElementById("studentProfile");if(p)p.classList.add("directory-view-only");const s=loggedStudent;if(s){Object.entries({profileName:s.name,profileRegisterNo:s.registerNo,profileReg:s.registerNo,profileStudentName:s.name,profileDob:formatDateOnly(s.dateOfBirth),profileDepartment:s.department,profileYear:s.year,profileSection:s.section}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.textContent=v||"-"});loadStudentPhoto();loadExistingStudentData()}}
+function openPhotoGalleryPage(){openStudentModule("photoGalleryPage","🖼️ Photo Gallery");loadGallery()}
+function openLeaveManagementPage(){openStudentModule("leaveManagementPage","🏖️ Leave Management");loadLeaves()}
+function openEventsCalendar(){openStudentModule("eventsCalendarPage","📅 Events & Calendar");showEventsView();loadStudentEvents()}
+function openStudentAchievements(){openStudentModule("studentAchievementsPage","🏆 Student Achievements");loadStudentAchievements()}
+async function openStudyMaterials(){openStudentModule("studyMaterialsPage","📚 Study Materials");await loadStudyMaterials()}
+function openInternalMarksPage(){openStudentModule("internalMarksPage","📊 Your Internal Marks");loadMyInternalMarks()}
+function openStudentFinePage(){openStudentModule("studentFinePage","💳 Student Fine");loadMyStudentFines()}
+function toggleUpiField(){const m=document.getElementById("finePaymentMethod")?.value||"UPI";document.getElementById("upiDetailsBox").style.display=m==="UPI"?"block":"none";document.getElementById("cashDetailsBox").style.display=m==="CASH"?"block":"none"}
+function openPayFineModal(fineId){const f=studentFinesCache.find(x=>String(x.id)===String(fineId));if(!f)return;activeFineToPay=f;document.getElementById("payFineInfo").innerHTML="<strong>Reason:</strong> "+escapeHtml(f.reason||"Department Fine")+" | <strong>Amount:</strong> ₹"+Number(f.amount||0).toFixed(2);document.getElementById("finePaymentMethod").value="UPI";document.getElementById("fineUpiId").value="";toggleUpiField();document.getElementById("payFineModal").style.display="flex"}
+function closePayFineModal(){activeFineToPay=null;document.getElementById("payFineModal").style.display="none"}
+async function confirmPayStudentFine(){if(!activeFineToPay)return;const paymentMethod=document.getElementById("finePaymentMethod")?.value||"UPI";const upiReference=(document.getElementById("fineUpiId")?.value||"").trim();const fineId=activeFineToPay.id;try{await adminRequest("/api/students/fines/"+encodeURIComponent(fineId)+"/pay",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({paymentMethod,upiReference})});closePayFineModal();await loadMyStudentFines();alert("Fine paid via "+paymentMethod+"!")}catch(err){alert(err.message||"Unable to complete payment.")}}
+async function loadMyStudentFines(){const list=document.getElementById("studentFineContent"),summary=document.getElementById("studentFineSummary");if(!list)return;list.innerHTML='<p class="empty-text">Loading your fine details...</p>';try{let rows=[];try{rows=await adminRequest("/api/students/fines/my")}catch(err){if(loggedStudent&&loggedStudent.id)rows=await adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/fines")}const fines=Array.isArray(rows)?rows:[];studentFinesCache=fines;const pendingTotal=fines.filter(f=>String(f.status||"PENDING").toUpperCase()==="PENDING").reduce((s,f)=>s+Number(f.amount||0),0);const paidTotal=fines.filter(f=>String(f.status||"").toUpperCase()==="PAID").reduce((s,f)=>s+Number(f.amount||0),0);if(summary)summary.innerHTML='<div class="role-stat"><small>Pending Fine</small><strong style="color:#c92a2a;">₹'+pendingTotal.toFixed(2)+'</strong></div><div class="role-stat"><small>Paid Fine</small><strong style="color:#16805c;">₹'+paidTotal.toFixed(2)+'</strong></div><div class="role-stat"><small>Total Records</small><strong>'+fines.length+'</strong></div>';if(!fines.length){list.innerHTML='<div class="announcement-empty-card"><div class="announcement-empty-icon">✅</div><strong>No fines assigned to you.</strong></div>';return}list.innerHTML='<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Reason</th><th>Amount (₹)</th><th>Date</th><th>Status</th><th>Pay</th></tr></thead><tbody>'+fines.map(f=>{const st=String(f.status||"PENDING").toUpperCase();const isPaid=st==="PAID";return '<tr><td><strong>'+escapeHtml(f.reason||"Department Fine")+'</strong></td><td><strong>₹'+Number(f.amount||0).toFixed(2)+'</strong></td><td>'+escapeHtml(formatDateOnly(f.createdAt||f.created_at))+'</td><td><span class="leave-status '+(isPaid?"status-paid":"status-pending")+'">'+escapeHtml(st)+'</span></td><td>'+(isPaid?'<span class="empty-text">Paid</span>':'<button type="button" class="role-btn success" onclick="openPayFineModal(&quot;'+escapeJsSingle(f.id)+'&quot;)">Pay</button>')+'</td></tr>'}).join("")+'</tbody></table></div>'}catch(e){list.innerHTML='<p class="empty-text">'+escapeHtml(e.message)+'</p>'}}
+function openStudentAttendancePage(){openStudentModule("studentAttendancePage","📅 View Your Attendance");loadMyAttendance()}
+function openStudentQueriesPage(){openStudentModule("studentQueriesPage","❓ Student Queries");loadMyStudentQueries()}
+function openRaiseQueryModal(){document.getElementById("queryTitle").value="";document.getElementById("queryDescription").value="";document.getElementById("raiseQueryModal").style.display="flex"}
+function closeRaiseQueryModal(){document.getElementById("raiseQueryModal").style.display="none"}
+let studentQueriesCache=[],facultyQueriesCache=[],hodQueriesCache=[];
+function resolveQueryTrackInfo(q){
+  const st=String((q&&q.status)||"PENDING").trim().toUpperCase();
+  const stage=String((q&&(q.currentStage??q.current_stage))||"FACULTY").trim().toUpperCase();
+  let badgeText="⏳ Pending (At Faculty)",badgeClass="status-pending",cardState="state-pending";
+  if(st==="GOING"){
+    badgeText=stage==="HOD"?"🔄 Going · At HOD":"🔄 Going · At Faculty";
+    badgeClass="status-faculty";cardState="state-faculty";
+  }else if(st==="SOLVED"){
+    badgeText="✅ Solved · Returned";badgeClass="status-approved";cardState="state-approved";
+  }
+  return{st,stage,badgeText,badgeClass,cardState};
+}
+async function submitStudentQuery(){
+  if(!loggedStudent)return;
+  const subject=document.getElementById("querySubject")?.value||"General";
+  const title=(document.getElementById("queryTitle")?.value||"").trim();
+  const description=(document.getElementById("queryDescription")?.value||"").trim();
+  if(!title||!description){alert("Please enter query title and details.");return}
+  try{
+    await adminRequest("/api/students/queries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subject,title,description})});
+    closeRaiseQueryModal();
+    await loadMyStudentQueries();
+    alert("Query submitted to Faculty!");
+  }catch(e){alert(e.message)}
+}
+async function loadMyStudentQueries(){
+  const box=document.getElementById("studentQueriesList"),sumEl=document.getElementById("studentQuerySummary");
+  if(!box)return;
+  box.innerHTML='<p class="empty-text">Loading your queries...</p>';
+  try{
+    const rows=await adminRequest("/api/students/queries/my?_ts="+Date.now());
+    studentQueriesCache=Array.isArray(rows)?rows:[];
+    const pen=studentQueriesCache.filter(q=>String(q.status||"PENDING").toUpperCase()==="PENDING").length;
+    const going=studentQueriesCache.filter(q=>String(q.status||"").toUpperCase()==="GOING").length;
+    const solved=studentQueriesCache.filter(q=>String(q.status||"").toUpperCase()==="SOLVED").length;
+    if(sumEl){
+      sumEl.innerHTML='<div class="role-stat"><small>Total Queries</small><strong>'+studentQueriesCache.length+'</strong></div>'
+        +'<div class="role-stat"><small>Pending</small><strong style="color:#856404;">'+pen+'</strong></div>'
+        +'<div class="role-stat"><small>Going</small><strong style="color:#2457c5;">'+going+'</strong></div>'
+        +'<div class="role-stat"><small>Solved</small><strong style="color:#16805c;">'+solved+'</strong></div>';
+    }
+    renderStudentQueriesList();
+  }catch(e){box.innerHTML='<p class="empty-text">'+escapeHtml(e.message||"Unable to load queries.")+'</p>'}
+}
+function renderStudentQueriesList(){
+  const box=document.getElementById("studentQueriesList");
+  if(!box)return;
+  const qText=(document.getElementById("studentQuerySearch")?.value||"").trim().toLowerCase();
+  const mode=document.getElementById("studentQueryFilter")?.value||"";
+  const filtered=studentQueriesCache.filter(item=>{
+    const info=resolveQueryTrackInfo(item);
+    const hay=[item.subject,item.title,item.description,item.facultyReply,item.hodReply].map(v=>String(v||"").toLowerCase()).join(" ");
+    return(!qText||hay.includes(qText))&&(!mode||info.st===mode);
+  });
+  box.innerHTML=filtered.length?filtered.map(item=>{
+    const info=resolveQueryTrackInfo(item);
+    const facDone=info.stage==="HOD"||info.stage==="STUDENT"||info.st==="SOLVED";
+    const facClass=facDone?"done":(info.st==="GOING"?"active":"active");
+    const facIcon=facDone?"✓":(info.st==="GOING"?"🔄":"⏳");
+    const facNote=info.stage==="HOD"?"Reviewed · Forwarded to HOD":(info.st==="SOLVED"&&!item.hodReply?"Solved by Faculty":(info.st==="GOING"?"Going · Faculty working on it":"Pending at Faculty"));
+    const hodDone=info.st==="SOLVED";
+    const hodActive=info.stage==="HOD"&&info.st!=="SOLVED";
+    const hodClass=hodDone?"done":(hodActive?"active":"");
+    const hodIcon=hodDone?"✓":(hodActive?"🔄":"•");
+    const hodNote=hodDone?"Solved · Returned to You":(hodActive?"Going · Under HOD Review":"Waiting for Faculty");
+    const repliesHtml=(item.facultyReply?'<div class="leave-reason-box" style="margin-top:10px;margin-bottom:0;border-left:3px solid #2457c5;"><strong>👩‍🏫 Faculty Reply'+(item.facultyName?' ('+escapeHtml(item.facultyName)+')':'')+':</strong> '+escapeHtml(item.facultyReply)+'</div>':'')
+      +(item.hodReply?'<div class="leave-reason-box" style="margin-top:8px;margin-bottom:0;border-left:3px solid #16805c;background:#eefaf4;"><strong>👨‍💼 HOD Response'+(item.hodName?' ('+escapeHtml(item.hodName)+')':'')+':</strong> '+escapeHtml(item.hodReply)+'</div>':'');
+    return '<div class="leave-track-card '+info.cardState+'"><div class="leave-header"><div><strong>❓ '+escapeHtml(item.title||"Query")+'</strong> <span class="role-pill" style="margin-left:6px;">'+escapeHtml(item.subject||"General")+'</span></div><span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></div>'
+      +'<div class="leave-track-meta"><span>📅 Raised: '+escapeHtml(formatDateOnly(item.createdAt))+'</span>'+(item.solvedAt?'<span class="leave-status status-approved">✓ Solved: '+escapeHtml(formatDateOnly(item.solvedAt))+'</span>':'')+'</div>'
+      +'<div class="leave-reason-box">'+escapeHtml(item.description||"")+'</div>'
+      +'<div class="leave-stepper"><div class="leave-step-card done"><div class="leave-step-dot">✓</div><div class="leave-step-body"><strong>1. Query Raised</strong><small>Submitted by You</small></div></div>'
+      +'<div class="leave-step-card '+facClass+'"><div class="leave-step-dot">'+facIcon+'</div><div class="leave-step-body"><strong>2. Faculty Review</strong><small>'+escapeHtml(facNote)+'</small></div></div>'
+      +'<div class="leave-step-card '+hodClass+'"><div class="leave-step-dot">'+hodIcon+'</div><div class="leave-step-body"><strong>3. HOD &amp; Return</strong><small>'+escapeHtml(hodNote)+'</small></div></div></div>'+repliesHtml+'</div>';
+  }).join(""):'<div class="announcement-empty-card"><div class="announcement-empty-icon">❓</div><strong>No queries found.</strong></div>';
+}
+function formatDateOnly(val){if(val===null||val===undefined||val==="")return "-";if(typeof val==="number"||(typeof val==="string"&&/^\d{10,13}$/.test(val.trim()))){const num=Number(val);const d=new Date(String(Math.trunc(num)).length===10?num*1000:num);return Number.isFinite(d.getTime())?d.toISOString().slice(0,10):"-"}const s=String(val).trim();const m=s.match(/^(\d{4}-\d{2}-\d{2})/);if(m)return m[1];const parsed=Date.parse(s);if(Number.isFinite(parsed))return new Date(parsed).toISOString().slice(0,10);return s.split(/[T\s]/)[0]||"-"}
+async function loadMyAttendance(){const summary=document.getElementById("studentAttendanceSummary"),content=document.getElementById("studentAttendanceContent");if(!content)return;content.innerHTML='<p class="empty-text">Loading attendance records...</p>';try{let data=null;const endpoints=[loggedStudent?.id?("/api/students/"+encodeURIComponent(loggedStudent.id)+"/attendance"):null,"/api/students/attendance/my"].filter(Boolean);for(const ep of endpoints){try{const res=await fetch(ep,{credentials:"same-origin"});if(res.ok){data=await res.json();break}}catch(e){}}if(!data){content.innerHTML='<div class="announcement-empty-card"><div class="announcement-empty-icon">📅</div><strong>No attendance records found yet.</strong></div>';return}const records=Array.isArray(data.records)?data.records:[];const presentCount=data.presentDays??0;const totalCount=data.totalDays??records.length;const pct=data.percentage!=null?Number(data.percentage):(totalCount>0?(presentCount*100.0)/totalCount:0);if(summary)summary.innerHTML='<div class="role-stat"><small>Attendance %</small><strong style="color:'+(pct>=75?"#16805c":"#c92a2a")+'">'+pct.toFixed(1)+'%</strong></div><div class="role-stat"><small>Present Days</small><strong>'+presentCount+'</strong></div><div class="role-stat"><small>Total Days</small><strong>'+totalCount+'</strong></div>';content.innerHTML=records.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Date</th><th>Status</th></tr></thead><tbody>'+records.map(r=>{const st=String(r.status||"NOT_MARKED").toUpperCase();return '<tr><td><strong>'+escapeHtml(formatDateOnly(r.date))+'</strong></td><td><span class="leave-status '+(st==="PRESENT"?"status-approved":(st==="ABSENT"?"status-rejected":"status-pending"))+'">'+escapeHtml(st)+'</span></td></tr>'}).join("")+'</tbody></table></div>':'<div class="announcement-empty-card"><div class="announcement-empty-icon">📅</div><strong>Attendance Summary: '+pct.toFixed(1)+'%</strong></div>'}catch(e){content.innerHTML='<p class="empty-text">'+escapeHtml(e.message)+'</p>'}}
+function isAnnouncementWithin24Hours(a){const t=Date.parse(a&&a.postedAt);if(!Number.isFinite(t))return true;const age=Date.now()-t;return age>=0&&age<86400000}
+async function loadStudentAnnouncements(){const list=document.getElementById("studentAnnouncementsList");if(!list)return;try{const data=await adminRequest("/api/students/announcements");const active=Array.isArray(data)?data.filter(isAnnouncementWithin24Hours):[];list.innerHTML=active.length?active.map(a=>'<div class="announcement-card"><h4>'+escapeHtml(a.title||"Announcement")+'</h4><p style="margin:6px 0;white-space:pre-wrap;">'+escapeHtml(a.message||"")+'</p><div class="announcement-meta"><small>Posted by <strong>'+escapeHtml(a.postedBy||"Department")+'</strong></small></div></div>').join(""):'<div class="announcement-empty-card"><div class="announcement-empty-icon">📭</div><strong>No announcements available.</strong></div>'}catch(e){list.innerHTML='<p class="empty-text">Unable to load announcements.</p>'}}
+async function loadStudentPhoto(){const c=document.getElementById("profilePhotoContainer");if(!c||!loggedStudent)return;try{const p=await adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/photos");c.innerHTML=Array.isArray(p)&&p.length?'<img src="/api/photos/'+encodeURIComponent(p[0].id)+'" class="profile-photo">':'<div class="photo-placeholder">👤</div>'}catch(e){c.innerHTML='<div class="photo-placeholder">👤</div>'}}
+function loadExistingStudentData(){loadProfileAchievements();const a=document.getElementById("activityList"),i=document.getElementById("internshipList");if(a)a.textContent=(loggedStudent&&loggedStudent.activities)||"No activities added yet.";if(i)i.textContent=(loggedStudent&&loggedStudent.internship)||"No internship information added yet.";loadCertificates()}
+async function loadProfileAchievements(){const c=document.getElementById("achievementList");if(!c||!loggedStudent)return;try{const r=await adminRequest("/api/students/achievements");c.innerHTML=Array.isArray(r)&&r.length?r.map(x=>'<div class="file-item"><div class="file-info"><div class="file-icon">🏆</div><div><strong>'+escapeHtml(x.title||"Achievement")+'</strong><br><span>'+escapeHtml(x.description||"")+'</span></div></div><a class="open-btn" target="_blank" href="/api/students/achievements/'+encodeURIComponent(x.id)+'/file">View File</a></div>').join(""):'<p class="empty-text">No achievements uploaded yet.</p>'}catch(e){c.innerHTML='<p class="empty-text">Unable to load achievements.</p>'}}
+async function loadCertificates(){const c=document.getElementById("certificateList");if(!c||!loggedStudent)return;try{const r=await adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/certificates");c.innerHTML=Array.isArray(r)&&r.length?r.map(x=>'<div class="file-item"><div class="file-info"><div class="file-icon">📕</div><div><strong>'+escapeHtml(x.title||"Certificate")+'</strong></div></div><a class="open-btn" target="_blank" href="/api/certificates/'+encodeURIComponent(x.id)+'">View PDF</a></div>').join(""):'<p class="empty-text">No certificate PDF uploaded yet.</p>'}catch(e){c.innerHTML='<p class="empty-text">Unable to load certificates.</p>'}}
+async function loadGallery(){const c=document.getElementById("galleryList");try{const g=await adminRequest("/api/students/gallery");c.innerHTML=Array.isArray(g)&&g.length?g.map(p=>'<div class="gallery-item"><img src="/api/students/gallery/'+encodeURIComponent(p.id)+'"><p>'+escapeHtml(p.title||"Department Photo")+'</p></div>').join(""):'<p class="empty-text">No department photos available yet.</p>'}catch(e){c.innerHTML='<p class="empty-text">Unable to load gallery.</p>'}}
+async function loadStudyMaterials(){const l=document.getElementById("studyMaterialsList");if(!l)return;try{const d=await adminRequest("/api/students/study-materials");l.innerHTML=Array.isArray(d)&&d.length?d.map(m=>'<div class="announcement-card"><h4>📄 '+escapeHtml(m.title||"Study Material")+'</h4><p style="margin:6px 0;">'+escapeHtml(m.description||"")+'</p><a class="open-btn" target="_blank" href="/api/students/study-materials/'+encodeURIComponent(m.id)+'/file">📥 Download PDF</a></div>').join(""):'<div class="announcement-empty-card"><div class="announcement-empty-icon">📚</div><strong>No study materials available yet.</strong></div>'}catch(e){l.innerHTML='<p class="empty-text">Unable to load study materials.</p>'}}
+async function loadMyInternalMarks(){const list=document.getElementById("internalMarksContent");if(!list)return;list.innerHTML='<p class="empty-text">Loading internal marks...</p>';try{let rows=null;for(const ep of ["/api/students/internal-marks/my",loggedStudent?.id?("/api/students/"+encodeURIComponent(loggedStudent.id)+"/internal-marks"):null].filter(Boolean)){try{const res=await adminRequest(ep+"?_ts="+Date.now());if(Array.isArray(res)){rows=res;break}}catch(e){}}if(!Array.isArray(rows)||!rows.length){list.innerHTML='<div class="admin-list-card"><strong>Internal marks are not available yet.</strong></div>';return}list.innerHTML='<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Subject</th><th>1st Internal / 100</th><th>2nd Internal / 100</th><th>A1 / A2 / A3</th><th>Marks Allocated</th><th>Average / 50</th></tr></thead><tbody>'+rows.map(m=>{const i1=Number(m.internal1??m.internal_1??0),i2=Number(m.internal2??m.internal_2??0),meta=getAssignmentMeta(m,loggedStudent?.id||""),combinedA=resolveCombinedAssignment(meta.a1,meta.a2,meta.a3,m.assignment),avg50=computeAverageOutOf50(i1,i2,combinedA);return '<tr><td><strong>'+escapeHtml(m.subject||"")+'</strong></td><td>'+escapeHtml(i1)+'</td><td>'+escapeHtml(i2)+'</td><td><small>A1: <strong>'+escapeHtml(meta.a1!==""?meta.a1:"-")+'</strong> · A2: <strong>'+escapeHtml(meta.a2!==""?meta.a2:"-")+'</strong> · A3: <strong>'+escapeHtml(meta.a3!==""?meta.a3:"-")+'</strong></small></td><td>'+(meta.allocated?'<span class="leave-status status-approved">✓ Marks Allocated</span>':'<span class="leave-status status-pending">✗ Not Allocated</span>')+'</td><td><strong>'+avg50.toFixed(2)+' / 50</strong></td></tr>'}).join("")+'</tbody></table></div>'}catch(e){list.innerHTML='<p class="empty-text">'+escapeHtml(e.message)+'</p>'}}
+async function loadStudentAchievements(){const l=document.getElementById("studentAchievementsList");if(!l)return;try{const d=await adminRequest("/api/students/achievements");const mine=(Array.isArray(d)?d:[]).filter(x=>String(x.studentId??x.student_id??"")===String(loggedStudent?.id??"")||String(x.registerNo??x.register_no??"").trim().toLowerCase()===String(loggedStudent?.registerNo||"").trim().toLowerCase());l.innerHTML=mine.length?mine.map(x=>'<div class="admin-list-card"><h4>'+escapeHtml(x.title||"Achievement")+'</h4><p>'+escapeHtml(x.description||"")+'</p><a class="open-btn" style="margin-top:8px;" target="_blank" href="/api/students/achievements/'+encodeURIComponent(x.id)+'/file">View File</a></div>').join(""):'<div class="achievement-empty-card"><div class="achievement-empty-icon">📭</div><strong>No achievements yet.</strong></div>'}catch(e){l.innerHTML='<p class="empty-text">Unable to load achievements.</p>'}}
+function showCalendarView(){document.getElementById("calendarView").style.display="block";document.getElementById("eventsView").style.display="none";document.querySelectorAll(".calendar-tab").forEach((b,i)=>b.classList.toggle("active",i===0))}
+function showEventsView(){document.getElementById("calendarView").style.display="none";document.getElementById("eventsView").style.display="block";document.querySelectorAll(".calendar-tab").forEach((b,i)=>b.classList.toggle("active",i===1))}
+function renderEventOrCalendarCards(items,kind){const isCal=kind==="CALENDAR";if(!items.length){return '<div class="calendar-empty-card"><div class="calendar-empty-icon">'+(isCal?"📅":"🎉")+'</div><h3>'+(isCal?"No calendar entries yet":"No events published yet")+'</h3></div>'}return items.map(e=>'<div class="admin-list-card" style="margin-bottom:10px;border-left:4px solid '+(isCal?"#16805c":"var(--brand)")+';"><div class="leave-header"><h4 style="margin:0;">'+(isCal?"📅 ":"🎉 ")+escapeHtml(e.title||(isCal?"Calendar":"Event"))+'</h4><span class="leave-status '+(isCal?"status-approved":"status-faculty")+'">'+(isCal?"Calendar":"Event")+'</span></div><p style="margin:6px 0 4px;"><strong>'+escapeHtml(formatDateOnly(e.eventDate))+'</strong>'+(e.location?' · '+escapeHtml(e.location):'')+'</p><p>'+escapeHtml(e.description||"")+'</p>'+(e.hasPdf?'<a class="open-btn" style="margin-top:8px;" target="_blank" href="/api/students/events/'+encodeURIComponent(e.id)+'/file">📄 View PDF</a>':'')+'</div>').join("")}
+async function loadStudentEvents(){const cal=document.getElementById("calendarView"),list=document.getElementById("studentEventsList");try{const d=await adminRequest("/api/students/events");const rows=Array.isArray(d)?d:[];const calendarItems=rows.filter(e=>String(e.category||"EVENT").trim().toUpperCase()==="CALENDAR");const eventItems=rows.filter(e=>String(e.category||"EVENT").trim().toUpperCase()!=="CALENDAR");cal.innerHTML=renderEventOrCalendarCards(calendarItems,"CALENDAR");list.innerHTML=renderEventOrCalendarCards(eventItems,"EVENT")}catch(e){cal.innerHTML='<p class="empty-text">Unable to load calendar.</p>';list.innerHTML='<p class="empty-text">Unable to load events.</p>'}}
+function openLeaveModal(){document.getElementById("leaveFrom").value="";document.getElementById("leaveTo").value="";document.getElementById("leaveReason").value="";document.getElementById("leaveModal").style.display="flex"}
+function closeLeaveModal(){document.getElementById("leaveModal").style.display="none"}
+async function saveLeave(){const type=document.getElementById("leaveType").value,from=document.getElementById("leaveFrom").value,to=document.getElementById("leaveTo").value,reason=document.getElementById("leaveReason").value.trim();if(!from||!to||!reason){alert("Please fill all leave fields.");return}if(to<from){alert("To date cannot be before from date.");return}const params=new URLSearchParams();params.append("fromDate",from);params.append("toDate",to);params.append("reason",type+": "+reason);try{await adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/leave",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params.toString()});closeLeaveModal();await loadLeaves();alert("Leave application submitted successfully.")}catch(e){alert(e.message)}}
+function resolveLeaveTrackInfo(l){
+  const st=String((l&&l.status)||"PENDING").trim().toUpperCase();
+  const rawFac=String((l&&(l.facultyStatus??l.faculty_status))||"").trim().toUpperCase();
+  const facSt=rawFac||(st==="FACULTY_APPROVED"||st==="APPROVED"?"APPROVED":(st==="REJECTED"?"REJECTED":"PENDING"));
+  const f=formatDateOnly(l&&(l.from_date||l.fromDate));
+  const t=formatDateOnly(l&&(l.to_date||l.toDate));
+  const appliedAt=formatDateOnly(l&&(l.applied_at||l.appliedAt));
+  const facultyReason=String((l&&(l.facultyReason??l.faculty_reason))||"").trim();
+  const hodReason=String((l&&(l.hodReason??l.hod_reason))||"").trim();
+  let badgeText="At Faculty · Pending",badgeClass="status-pending",cardState="state-pending";
+  if(st==="FACULTY_APPROVED"){
+    badgeText="Faculty Approved · At HOD";badgeClass="status-faculty";cardState="state-faculty";
+  }else if(st==="APPROVED"){
+    badgeText="Approved (HOD)";badgeClass="status-approved";cardState="state-approved";
+  }else if(st==="REJECTED"){
+    badgeText=facSt==="APPROVED"?"Rejected by HOD":"Rejected by Faculty";
+    badgeClass="status-rejected";cardState="state-rejected";
+  }
+  return{st,facSt,f,t,appliedAt,facultyReason,hodReason,badgeText,badgeClass,cardState};
+}
+function isLeaveVisibleWithin24Hours(l){const st=String((l&&l.status)||"").trim().toUpperCase();if(st!=="APPROVED")return true;const raw=l&&(l.approvedAt||l.approved_at||l.appliedAt||l.applied_at);if(!raw)return true;const ts=typeof raw==="number"?raw:Date.parse(String(raw));if(!Number.isFinite(ts))return true;return (Date.now()-ts)<86400000}
+async function loadLeaves(){const c=document.getElementById("leaveList"),tb=document.getElementById("leaveTrackSummary"),bb=document.getElementById("studentAlreadyAppliedBanner");if(!loggedStudent||!c)return;try{const leaves=await adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/leaves?_ts="+Date.now());studentLeavesCache=(Array.isArray(leaves)?leaves:[]).filter(isLeaveVisibleWithin24Hours);const atFac=studentLeavesCache.filter(l=>String(l.status||"PENDING").toUpperCase()==="PENDING").length,atHod=studentLeavesCache.filter(l=>String(l.status||"").toUpperCase()==="FACULTY_APPROVED").length,app=studentLeavesCache.filter(l=>String(l.status||"").toUpperCase()==="APPROVED").length,rej=studentLeavesCache.filter(l=>String(l.status||"").toUpperCase()==="REJECTED").length;if(bb)bb.innerHTML=studentLeavesCache.length?'<div class="admin-list-card" style="border-left:4px solid var(--brand);"><strong>ℹ️ Leave Tracker Active:</strong> '+studentLeavesCache.length+' application(s) on record (approved tracks auto-clear after 24 hours).</div>':'';if(tb)tb.innerHTML='<div class="role-stat"><small>At Faculty</small><strong style="color:#856404;">'+atFac+'</strong></div><div class="role-stat"><small>At HOD (Faculty Approved)</small><strong style="color:#2457c5;">'+atHod+'</strong></div><div class="role-stat"><small>HOD Approved</small><strong style="color:#16805c;">'+app+'</strong></div><div class="role-stat"><small>Rejected</small><strong style="color:#c92a2a;">'+rej+'</strong></div>';renderStudentLeavesList()}catch(e){c.innerHTML='<p class="empty-text">Unable to load leave requests.</p>'}}
+function renderStudentLeavesList(){const c=document.getElementById("leaveList");if(!c)return;const q=(document.getElementById("studentLeaveSearch")?.value||"").trim().toLowerCase(),mode=document.getElementById("studentLeaveFilter")?.value||"";const filtered=studentLeavesCache.filter(l=>{const info=resolveLeaveTrackInfo(l),f=String(info.f).toLowerCase(),t=String(info.t).toLowerCase(),r=String(l.reason||"").toLowerCase();return(!q||f.includes(q)||t.includes(q)||r.includes(q))&&(!mode||(mode==="RETURN_CHECK"?(info.t!=="-"&&info.st==="APPROVED"):(info.st===mode)))});c.innerHTML=filtered.length?filtered.map(l=>{const info=resolveLeaveTrackInfo(l);const facApproved=info.facSt==="APPROVED"||info.st==="FACULTY_APPROVED"||info.st==="APPROVED";const facRejected=info.st==="REJECTED"&&!facApproved;const facClass=facApproved?"done":(facRejected?"rejected":"active");const facIcon=facApproved?"✓":(facRejected?"✕":"⏳");const facNote=facApproved?"Approved · Forwarded to HOD":(facRejected?"Rejected by Faculty":"Sent to Faculty · Pending");const hodApproved=info.st==="APPROVED";const hodRejected=info.st==="REJECTED"&&facApproved;const hodActive=info.st==="FACULTY_APPROVED";const hodClass=hodApproved?"done":(hodRejected?"rejected":(hodActive?"active":""));const hodIcon=hodApproved?"✓":(hodRejected?"✕":(hodActive?"⏳":"•"));const hodNote=hodApproved?"Approved by HOD":(hodRejected?"Rejected by HOD":(hodActive?"At HOD · Pending Approval":(facRejected?"Stopped at Faculty":"Waiting for Faculty")));const appliedText=info.appliedAt&&info.appliedAt!=="-"?info.appliedAt:"Submitted";const noteHtml=(info.facultyReason?'<div class="leave-note-alert"><strong>Faculty Note:</strong> '+escapeHtml(info.facultyReason)+'</div>':"")+(info.hodReason?'<div class="leave-note-alert"><strong>HOD Note:</strong> '+escapeHtml(info.hodReason)+'</div>':"");return '<div class="leave-track-card '+info.cardState+'"><div class="leave-header"><strong>🏖️ '+escapeHtml(info.f)+' → Return/To: '+escapeHtml(info.t||"-")+'</strong><span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></div><div class="leave-track-meta"><span>📅 Applied: '+escapeHtml(appliedText)+'</span>'+(hodApproved&&info.t!=="-"?'<span class="leave-status status-approved">✓ Return Date: '+escapeHtml(info.t)+'</span>':'')+'</div><div class="leave-reason-box"><strong>Reason:</strong> '+escapeHtml(l.reason||"-")+'</div><div class="leave-stepper"><div class="leave-step-card done"><div class="leave-step-dot">✓</div><div class="leave-step-body"><strong>1. Leave Applied</strong><small>Submitted on '+escapeHtml(appliedText)+'</small></div></div><div class="leave-step-card '+facClass+'"><div class="leave-step-dot">'+facIcon+'</div><div class="leave-step-body"><strong>2. Faculty Review</strong><small>'+escapeHtml(facNote)+'</small></div></div><div class="leave-step-card '+hodClass+'"><div class="leave-step-dot">'+hodIcon+'</div><div class="leave-step-body"><strong>3. HOD Approval</strong><small>'+escapeHtml(hodNote)+'</small></div></div></div>'+noteHtml+'</div>'}).join(""):'<div class="announcement-empty-card"><div class="announcement-empty-icon">🏖️</div><strong>No leave requests found.</strong></div>'}
+function formatBirthdayDayMonth(dobVal){
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const s=formatDateOnly(dobVal);
+  const m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(m){const mo=Number(m[2])-1,da=Number(m[3]);if(mo>=0&&mo<12)return da+" "+months[mo];}
+  const now=new Date();return now.getDate()+" "+months[now.getMonth()];
+}
+function getTodayDayMonthLabel(){
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const now=new Date();return now.getDate()+" "+months[now.getMonth()];
+}
+function renderBirthdayCardsGridMarkup(list){
+  const todayLabel=getTodayDayMonthLabel();
+  if(!list.length){
+    return '<div class="announcement-empty-card"><div class="announcement-empty-icon">🎂</div><strong>No student birthdays today ('+escapeHtml(todayLabel)+').</strong><p class="empty-text" style="margin-top:6px;">When a student\'s birthday matches today\'s date &amp; month, a Birthday Wish card appears here.</p></div>';
+  }
+  return '<div class="birthday-cards-grid">'+list.map(s=>{
+    const isMe=loggedStudent&&String(s.id)===String(loggedStudent.id);
+    const bdayText=formatBirthdayDayMonth(s.dateOfBirth);
+    const actionHtml=isMe
+      ?'<button class="wish-btn" style="background:linear-gradient(135deg,#2457c5,#4f46e5);width:100%;" type="button" onclick="event.stopPropagation();openBirthdayWishes()">🎉 Happy Birthday! View Wishes</button>'
+      :'<button class="wish-btn" style="width:100%;" type="button" onclick="event.stopPropagation();openBirthdayWishModal(&quot;'+escapeJsSingle(s.id)+'&quot;)">💌 Click to Send Wish</button>';
+    const clickAction=isMe?'openBirthdayWishes()':'openBirthdayWishModal(&quot;'+escapeJsSingle(s.id)+'&quot;)';
+    return '<div class="birthday-wish-card" onclick="'+clickAction+'">'
+      +'<div class="birthday-wish-card-top"><div class="birthday-cake-badge">🎂</div><div style="min-width:0;flex:1;">'
+      +'<strong style="display:block;font-size:15.5px;color:var(--ink);">'+escapeHtml(s.name||"-")+(isMe?' <span class="leave-status status-approved">You</span>':'')+'</strong>'
+      +'<small class="empty-text" style="display:block;">'+escapeHtml(s.registerNo||"-")+(s.year?' · Yr '+escapeHtml(s.year)+' '+escapeHtml(s.section||""):'')+'</small>'
+      +'</div></div>'
+      +'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"><span class="birthday-date-pill">📅 '+escapeHtml(bdayText)+'</span><small class="empty-text">'+escapeHtml(s.department||"Department")+'</small></div>'
+      +actionHtml+'</div>';
+  }).join("")+'</div>';
+}
+function renderStudentBirthdayDashboardStrip(unreadCount=0){
+  const strip=document.getElementById("studentBirthdayCardsSection"),badge=document.getElementById("birthdayCardBadge");
+  const todayLabel=getTodayDayMonthLabel();
+  if(badge){
+    if(birthdayStudents.length&&unreadCount>0)badge.textContent=birthdayStudents.length+" Birthday(s) · "+unreadCount+" New";
+    else if(birthdayStudents.length)badge.textContent=birthdayStudents.length+" Birthday(s) Today ("+todayLabel+")";
+    else if(unreadCount>0)badge.textContent=unreadCount+" New Wish(es)";
+    else badge.textContent="Today: "+todayLabel;
+  }
+  if(!strip)return;
+  if(!birthdayStudents.length&&unreadCount===0){
+    strip.style.display="none";
+    strip.innerHTML="";
+    return;
+  }
+  strip.style.display="block";
+  const unreadBtn=unreadCount>0?'<button type="button" class="wish-btn" style="background:linear-gradient(135deg,#2457c5,#4f46e5);" onclick="openBirthdayWishes()">💌 '+unreadCount+' New Wish(es)</button>':'<button type="button" class="role-btn secondary" onclick="openBirthdayWishes()">💌 View All Wishes</button>';
+  strip.innerHTML='<div class="birthday-cards-section">'
+    +'<div class="admin-section-header" style="margin-bottom:12px;"><div><h3 style="margin:0;">🎂 Today\'s Birthday Wishes ('+escapeHtml(todayLabel)+')</h3><p class="empty-text" style="margin:3px 0 0;">Click any Birthday Wish card below to send a wish!</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">'+unreadBtn+'</div></div>'
+    +(birthdayStudents.length?renderBirthdayCardsGridMarkup(birthdayStudents):'<p class="empty-text" style="margin:0;">You have '+unreadCount+' unread birthday wish(es). Click "'+unreadCount+' New Wish(es)" to read &amp; reply!</p>')
+    +'</div>';
+}
+async function checkTodaysBirthdays(openAfter=false){
+  if(!loggedStudent||loggedRole!=="STUDENT")return;
+  try{
+    const [bRes,uRes]=await Promise.allSettled([
+      adminRequest("/api/students/birthdays/today?_ts="+Date.now()),
+      adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/birthday-wishes/unread-count?_ts="+Date.now())
+    ]);
+    birthdayStudents=(bRes.status==="fulfilled"&&Array.isArray(bRes.value))?bRes.value:[];
+    const unread=(uRes.status==="fulfilled"&&uRes.value&&typeof uRes.value.count==="number")?uRes.value.count:0;
+    renderStudentBirthdayDashboardStrip(unread);
+    if(openAfter)openBirthdayWishes();
+  }catch(e){
+    birthdayStudents=[];
+    renderStudentBirthdayDashboardStrip(0);
+  }
+}
+function openBirthdayWishes(){
+  openStudentModule("birthdayWishesPage","🎂 Birthday Wishes");
+  loadBirthdayPageData();
+}
+async function loadBirthdayPageData(){
+  if(!loggedStudent)return;
+  const cardsBox=document.getElementById("birthdayTodayPageCards");
+  const recBox=document.getElementById("birthdayReceivedList");
+  const repBox=document.getElementById("birthdayRepliesList");
+  if(cardsBox)cardsBox.innerHTML='<p class="empty-text">Checking today\'s birthdays...</p>';
+  if(recBox)recBox.innerHTML='<p class="empty-text">Loading received wishes...</p>';
+  if(repBox)repBox.innerHTML='<p class="empty-text">Loading replies...</p>';
+  try{
+    const [bRes,wRes,rRes]=await Promise.allSettled([
+      adminRequest("/api/students/birthdays/today?_ts="+Date.now()),
+      adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/birthday-wishes?_ts="+Date.now()),
+      adminRequest("/api/students/"+encodeURIComponent(loggedStudent.id)+"/birthday-wish-replies?_ts="+Date.now())
+    ]);
+    birthdayStudents=(bRes.status==="fulfilled"&&Array.isArray(bRes.value))?bRes.value:[];
+    const wishes=(wRes.status==="fulfilled"&&Array.isArray(wRes.value))?wRes.value:[];
+    const replies=(rRes.status==="fulfilled"&&Array.isArray(rRes.value))?rRes.value:[];
+    const unreadCount=wishes.filter(w=>!w.is_read).length;
+    renderStudentBirthdayDashboardStrip(unreadCount);
+    if(cardsBox){
+      cardsBox.innerHTML='<h3 style="margin:0 0 10px;">🎉 Today\'s Birthdays ('+escapeHtml(getTodayDayMonthLabel())+')</h3>'+renderBirthdayCardsGridMarkup(birthdayStudents);
+    }
+    if(recBox){
+      recBox.innerHTML=wishes.length?wishes.map(w=>{
+        const unread=!w.is_read;
+        return '<div class="admin-list-card" style="border-left:4px solid '+(unread?'#e83e8c':'#cbd5e1')+';">'
+          +'<div class="leave-header"><strong>💌 From: '+escapeHtml(w.sender_name||"Classmate")+'</strong>'
+          +(unread?'<span class="leave-status" style="background:#ffe4f1;color:#b81d69;">New</span>':'<span class="leave-status status-approved">Read</span>')+'</div>'
+          +'<p style="margin:6px 0 8px;white-space:pre-wrap;">'+escapeHtml(w.message||"")+'</p>'
+          +'<div class="leave-header"><small class="empty-text">'+escapeHtml(formatDateOnly(w.sent_at))+'</small>'
+          +'<div style="display:flex;gap:6px;flex-wrap:wrap;">'
+          +(unread?'<button type="button" class="role-btn secondary" onclick="markBirthdayWishRead('+Number(w.id)+')">✓ Mark Read</button>':'')
+          +'<button type="button" class="role-btn" onclick="replyToBirthdayWishPrompt('+Number(w.id)+')">↩ Reply</button>'
+          +'</div></div></div>';
+      }).join(""):'<p class="empty-text">No birthday wishes received yet.</p>';
+    }
+    if(repBox){
+      repBox.innerHTML=replies.length?replies.map(r=>{
+        const unread=!r.is_read;
+        return '<div class="admin-list-card" style="border-left:4px solid '+(unread?'#2457c5':'#cbd5e1')+';">'
+          +'<div class="leave-header"><strong>💬 Reply from: '+escapeHtml(r.sender_name||"Student")+'</strong>'
+          +(unread?'<span class="leave-status status-faculty">New</span>':'<span class="leave-status status-approved">Seen</span>')+'</div>'
+          +'<p style="margin:6px 0 8px;white-space:pre-wrap;">'+escapeHtml(r.message||"")+'</p>'
+          +'<div class="leave-header"><small class="empty-text">'+escapeHtml(formatDateOnly(r.sent_at))+'</small>'
+          +(unread?'<button type="button" class="role-btn secondary" onclick="markBirthdayReplyRead('+Number(r.id)+')">✓ Mark Read</button>':'')
+          +'</div></div>';
+      }).join(""):'<p class="empty-text">No replies yet.</p>';
+    }
+  }catch(e){
+    if(cardsBox)cardsBox.innerHTML='<p class="empty-text">Unable to load birthday details.</p>';
+  }
+}
+async function markBirthdayWishRead(wishId){
+  if(!loggedStudent)return;
+  try{
+    await adminRequest("/api/birthday-wishes/"+encodeURIComponent(wishId)+"/read?studentId="+encodeURIComponent(loggedStudent.id),{method:"PUT"});
+    await loadBirthdayPageData();
+  }catch(e){alert(e.message)}
+}
+async function markBirthdayReplyRead(replyId){
+  if(!loggedStudent)return;
+  try{
+    await adminRequest("/api/birthday-wish-replies/"+encodeURIComponent(replyId)+"/read?studentId="+encodeURIComponent(loggedStudent.id),{method:"PUT"});
+    await loadBirthdayPageData();
+  }catch(e){alert(e.message)}
+}
+async function replyToBirthdayWishPrompt(wishId){
+  if(!loggedStudent)return;
+  const msg=prompt("Write a thank-you reply:");
+  if(!msg||!msg.trim())return;
+  const params=new URLSearchParams();
+  params.append("studentId",loggedStudent.id);
+  params.append("message",msg.trim());
+  try{
+    await adminRequest("/api/birthday-wishes/"+encodeURIComponent(wishId)+"/replies",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params.toString()});
+    await loadBirthdayPageData();
+    alert("💬 Reply sent!");
+  }catch(e){alert(e.message)}
+}
+function showBirthdayModal(){document.getElementById("birthdayStudentList").innerHTML=birthdayStudents.map(s=>'<div class="birthday-student"><div><strong>🎂 '+escapeHtml(s.name||"-")+'</strong><br><small>'+escapeHtml(s.registerNo||"-")+' · '+escapeHtml(formatBirthdayDayMonth(s.dateOfBirth))+'</small></div><button class="wish-btn" type="button" onclick="openBirthdayWishModal(&quot;'+escapeJsSingle(s.id)+'&quot;)">💌 Send Wish</button></div>').join("");document.getElementById("birthdayModal").style.display="flex"}
+function closeBirthdayModal(){document.getElementById("birthdayModal").style.display="none"}
+function applyBirthdayWishPreset(text){const ta=document.getElementById("birthdayWishMessage");if(ta)ta.value=text;}
+function openBirthdayWishModal(id){
+  selectedBirthdayStudent=birthdayStudents.find(s=>String(s.id)===String(id));
+  if(!selectedBirthdayStudent)return;
+  if(loggedStudent&&String(selectedBirthdayStudent.id)===String(loggedStudent.id)){openBirthdayWishes();return;}
+  document.getElementById("birthdayReceiverName").textContent="Sending birthday wish to "+selectedBirthdayStudent.name+" ("+formatBirthdayDayMonth(selectedBirthdayStudent.dateOfBirth)+")";
+  document.getElementById("birthdayWishMessage").value="Happy Birthday "+selectedBirthdayStudent.name+"! Wishing you a wonderful year ahead! 🎂🎉";
+  closeBirthdayModal();
+  document.getElementById("birthdayWishModal").style.display="flex";
+}
+function closeBirthdayWishModal(){document.getElementById("birthdayWishModal").style.display="none"}
+async function sendBirthdayWish(){
+  const msg=document.getElementById("birthdayWishMessage").value.trim();
+  if(!msg||!selectedBirthdayStudent)return;
+  const params=new URLSearchParams();
+  params.append("senderId",loggedStudent.id);
+  params.append("message",msg);
+  try{
+    await adminRequest("/api/students/"+encodeURIComponent(selectedBirthdayStudent.id)+"/birthday-wishes",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:params.toString()});
+    const targetName=selectedBirthdayStudent.name||"friend";
+    closeBirthdayWishModal();
+    alert("💌 Birthday wish sent to "+targetName+"!");
+  }catch(e){alert(e.message)}
+}
+function closeBirthdayReceivedWishes(){document.getElementById("birthdayReceivedWishesModal").style.display="none"}
+
+function openHodPage(id,title){if(id==="hodLeaveApprovalCard")loadAdminLeaves();if(id==="hodStudentsSummaryCard")loadHodStudentsSummary();if(id==="hodStudentProfilesCard")loadAdminStudents();if(id==="hodQueriesCard")loadHodQueries();if(id==="hodTodayAttendanceCard")loadHodTodayAttendance();document.getElementById("hodHomeView").style.display="none";const det=document.getElementById("hodDetailView");document.querySelectorAll(".hod-detail-card").forEach(el=>el.style.display="none");const t=document.getElementById(id);if(t){det.appendChild(t);t.style.display="block"}document.getElementById("hodDetailTitle").textContent=title||"HOD Module";det.style.display="block"}
+function closeHodPage(){document.querySelectorAll(".hod-detail-card").forEach(el=>el.style.display="none");document.getElementById("hodDetailView").style.display="none";document.getElementById("hodHomeView").style.display="block"}
+async function loadAdminDashboardData(){await Promise.allSettled([loadAdminStudents(),loadAdminLeaves(),loadHodStudentsSummary(),loadHodQueries(),loadHodTodayAttendance()])}
+async function loadAdminStudents(){try{const s=await adminRequest("/api/admin/students");hodStudentsCache=Array.isArray(s)?s:[];const opts='<option value="">Select student</option>'+hodStudentsCache.map(x=>'<option value="'+x.id+'">'+escapeHtml(x.registerNo||"")+' - '+escapeHtml(x.name||"")+'</option>').join("");if(document.getElementById("adminAchievementStudent"))document.getElementById("adminAchievementStudent").innerHTML=opts;if(document.getElementById("hodMarksStudent"))document.getElementById("hodMarksStudent").innerHTML=opts;if(document.getElementById("hodDirectParentStudent"))document.getElementById("hodDirectParentStudent").innerHTML=opts;renderHodStudents(hodStudentsCache)}catch(e){}}
+function filterHodStudents(){const q=(document.getElementById("hodStudentSearch")?.value||"").trim().toLowerCase();renderHodStudents(hodStudentsCache.filter(s=>!q||String(s.name||"").toLowerCase().includes(q)||String(s.registerNo||"").toLowerCase().includes(q)))}
+function renderHodStudents(students){const l=document.getElementById("adminStudentList");if(!l)return;l.innerHTML=students.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Register No</th><th>Name</th><th>Department</th><th>Year</th><th>Section</th><th>Action</th></tr></thead><tbody>'+students.map(s=>'<tr class="clickable-row" onclick="viewAdminStudent('+Number(s.id)+')"><td><strong>'+escapeHtml(s.registerNo||"")+'</strong></td><td>'+escapeHtml(s.name||"")+'</td><td>'+escapeHtml(s.department||"")+'</td><td>'+escapeHtml(s.year||"")+'</td><td>'+escapeHtml(s.section||"")+'</td><td><button class="admin-action-btn admin-view-btn" type="button" onclick="event.stopPropagation();viewAdminStudent('+Number(s.id)+')">View Details</button></td></tr>').join("")+'</tbody></table></div>':'<p class="empty-text">No students found.</p>'}
+function renderStudentFullDetailsMarkup(d){
+  const s=(d&&d.student)||d||{};
+  const att=(d&&d.attendance)||{};
+  const marks=Array.isArray(d&&d.marks)?d.marks:[];
+  const fines=Array.isArray(d&&d.fines)?d.fines:[];
+  const leaves=Array.isArray(d&&d.leaves)?d.leaves:[];
+  const pendingFine=Number(d?.pendingFineTotal||0);
+  const pct=Number(att.percentage||0);
+  const photoHtml=s.photoId?'<div style="width:68px;height:68px;border-radius:50%;background:#eef3fc;border:2px solid #d5dfed;display:grid;place-items:center;font-size:28px;overflow:hidden;position:relative;flex-shrink:0;"><span>👤</span><img src="/api/photos/'+encodeURIComponent(s.photoId)+'" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></div>':'<div style="width:68px;height:68px;border-radius:50%;background:#eef3fc;display:grid;place-items:center;font-size:28px;flex-shrink:0;">👤</div>';
+  const marksHtml=marks.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Subject</th><th>Int 1</th><th>Int 2</th><th>Assign</th><th>Avg / 45</th></tr></thead><tbody>'+marks.map(m=>{const i1=Number(m.internal1||0),i2=Number(m.internal2||0),meta=getAssignmentMeta(m,s.id),comb=resolveCombinedAssignment(meta.a1,meta.a2,meta.a3,m.assignment),avg=computeAverageOutOf45(i1,i2,comb,300);return '<tr><td><strong>'+escapeHtml(m.subject||"-")+'</strong></td><td>'+escapeHtml(i1)+'</td><td>'+escapeHtml(i2)+'</td><td>'+escapeHtml(comb)+'</td><td><strong>'+avg.toFixed(2)+'</strong></td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No internal marks recorded yet.</p>';
+  const finesHtml=fines.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Reason</th><th>Amount</th><th>Status</th></tr></thead><tbody>'+fines.map(f=>'<tr><td>'+escapeHtml(f.reason||"Fine")+'</td><td>₹'+Number(f.amount||0).toFixed(2)+'</td><td><span class="leave-status '+(String(f.status||"").toUpperCase()==="PAID"?"status-paid":"status-pending")+'">'+escapeHtml(f.status||"PENDING")+'</span></td></tr>').join("")+'</tbody></table></div>':'<p class="empty-text">No fines recorded.</p>';
+  const leavesHtml=leaves.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Dates</th><th>Reason</th><th>Status</th></tr></thead><tbody>'+leaves.slice(0,5).map(l=>{const info=resolveLeaveTrackInfo(l);return '<tr><td>'+escapeHtml(info.f)+' → '+escapeHtml(info.t)+'</td><td>'+escapeHtml(l.reason||"-")+'</td><td><span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No leave records.</p>';
+  return '<div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:#f8fafe;border:1px solid #e2e8f2;border-radius:12px;margin-bottom:14px;">'+photoHtml+'<div><h3 style="margin:0;">'+escapeHtml(s.name||"-")+'</h3><p class="empty-text" style="margin:2px 0;">Reg No: <strong>'+escapeHtml(s.registerNo||"-")+'</strong> · DOB: <strong>'+escapeHtml(formatDateOnly(s.dateOfBirth))+'</strong>'+(s.parentPhone?' · Parent: <strong>'+escapeHtml(s.parentPhone)+'</strong>':'')+'</p><p class="empty-text" style="margin:0;">'+escapeHtml(s.department||"-")+' · Year '+escapeHtml(s.year||"-")+' · Sec '+escapeHtml(s.section||"-")+'</p></div></div>'
+    +'<div class="summary-cards-grid"><div class="summary-card"><small>Attendance</small><strong style="color:'+(pct>=75?"#16805c":"#c92a2a")+'">'+pct.toFixed(1)+'%</strong><div class="empty-text">'+(att.presentDays||0)+' / '+(att.totalDays||0)+' days</div></div><div class="summary-card"><small>Marks Subjects</small><strong>'+marks.length+'</strong></div><div class="summary-card"><small>Pending Fine</small><strong style="color:'+(pendingFine>0?"#c92a2a":"#16805c")+'">₹'+pendingFine.toFixed(2)+'</strong></div><div class="summary-card"><small>Leaves</small><strong>'+leaves.length+'</strong></div></div>'
+    +'<div style="margin-bottom:14px;"><h4 style="margin:0 0 8px;">📊 Internal Marks</h4>'+marksHtml+'</div>'
+    +'<div class="role-grid-2" style="margin-bottom:14px;"><div><h4 style="margin:0 0 8px;">💳 Fines</h4>'+finesHtml+'</div><div><h4 style="margin:0 0 8px;">🏖️ Recent Leaves</h4>'+leavesHtml+'</div></div>';
+}
+async function viewAdminStudent(id){
+  const box=document.getElementById("adminStudentProfileContent");
+  const modal=document.getElementById("adminStudentProfileModal");
+  if(!box||!modal)return;
+  box.innerHTML='<p class="empty-text">Loading full student details...</p>';
+  modal.style.display="flex";
+  try{
+    const d=await adminRequest("/api/admin/students/"+encodeURIComponent(id)+"/details?_ts="+Date.now());
+    const s=(d&&d.student)||d||{};
+    const pMsgs=Array.isArray(d&&d.parentMessages)?d.parentMessages:[];
+    const msgsHtml=pMsgs.length?pMsgs.map(m=>{const isSent=String(m.status||"").toUpperCase()==="SENT_TO_PARENT";return '<div class="parent-card-item"><div class="leave-header"><strong>'+escapeHtml(m.title||"Update")+'</strong><span class="leave-status '+(isSent?"status-approved":"status-faculty")+'">'+(isSent?"Sent to Parent":"Waiting HOD Forward")+'</span></div><p style="margin:6px 0;">'+escapeHtml(m.message||"")+'</p><small>From: '+escapeHtml(m.facultyName||"Faculty")+'</small>'+(isSent?'':' <button type="button" class="admin-action-btn admin-approve-btn" style="margin-left:8px;" onclick="forwardHodParentMessage('+Number(m.id)+','+Number(s.id)+')">Send to Parent</button>')+'</div>'}).join(""):'<p class="empty-text">No faculty/parent reports for this student yet.</p>';
+    box.innerHTML=renderStudentFullDetailsMarkup(d)
+      +'<div style="margin-bottom:16px;"><h4 style="margin:0 0 8px;">📬 Faculty → Parent Reports</h4>'+msgsHtml+'</div>'
+      +'<div style="border-top:1px solid #e2e8f2;padding-top:14px;"><h4 style="margin:0 0 10px;">✏️ Edit Student Profile</h4><div class="admin-profile-grid"><label class="admin-profile-item"><strong>Name</strong><input id="hodProfileName" value="'+escapeHtml(s.name||"")+'"></label><label class="admin-profile-item"><strong>Date of Birth</strong><input id="hodProfileDob" type="date" value="'+escapeHtml(formatDateOnly(s.dateOfBirth)==="-"?"":formatDateOnly(s.dateOfBirth))+'"></label><label class="admin-profile-item"><strong>Department</strong><input id="hodProfileDepartment" value="'+escapeHtml(s.department||"")+'"></label><label class="admin-profile-item"><strong>Year</strong><input id="hodProfileYear" value="'+escapeHtml(s.year||"")+'"></label><label class="admin-profile-item"><strong>Section</strong><input id="hodProfileSection" value="'+escapeHtml(s.section||"")+'"></label><label class="admin-profile-item"><strong>Parent Phone</strong><input id="hodProfileParentPhone" value="'+escapeHtml(s.parentPhone||"")+'" placeholder="9876543210"></label><label class="admin-profile-item"><strong>Activities</strong><input id="hodProfileActivities" value="'+escapeHtml(s.activities||"")+'"></label><label class="admin-profile-item"><strong>Internship</strong><input id="hodProfileInternship" value="'+escapeHtml(s.internship||"")+'"></label></div><div style="margin-top:14px;text-align:right;"><button class="save-btn" type="button" onclick="saveHodStudentProfile('+Number(s.id)+')">Save Changes</button></div></div>';
+  }catch(e){
+    box.innerHTML='<p class="empty-text">'+escapeHtml(e.message||"Unable to load student details.")+'</p>';
+  }
+}
+async function saveHodStudentProfile(id){try{const payload={name:document.getElementById("hodProfileName").value.trim(),department:document.getElementById("hodProfileDepartment").value.trim(),year:document.getElementById("hodProfileYear").value.trim(),section:document.getElementById("hodProfileSection").value.trim(),parentPhone:document.getElementById("hodProfileParentPhone")?.value.trim()||"",activities:document.getElementById("hodProfileActivities")?.value.trim()||"",internship:document.getElementById("hodProfileInternship")?.value.trim()||""};const dobVal=document.getElementById("hodProfileDob")?.value;if(dobVal)payload.dateOfBirth=dobVal;await adminRequest("/api/admin/students/"+encodeURIComponent(id),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});closeAdminStudentProfile();await Promise.allSettled([loadAdminStudents(),loadHodStudentsSummary()]);alert("Updated.")}catch(e){alert(e.message)}}
+function closeAdminStudentProfile(){document.getElementById("adminStudentProfileModal").style.display="none"}
+let hodStudentsSummaryRows=[],hodParentMessagesCache=[];
+async function loadHodStudentsSummary(){
+  const cardsEl=document.getElementById("hodStudentsSummaryCards"),reportsEl=document.getElementById("hodParentReportsBox"),tableEl=document.getElementById("hodStudentsSummaryTable"),badgeEl=document.getElementById("hodParentPendingBadge");
+  if(!cardsEl&&!reportsEl&&!tableEl)return;
+  try{
+    const data=await adminRequest("/api/admin/students-summary?_ts="+Date.now());
+    const sum=(data&&data.summary)||{};
+    hodStudentsSummaryRows=Array.isArray(data&&data.students)?data.students:[];
+    const msgs=Array.isArray(data&&data.parentMessages)?data.parentMessages:[];
+    hodParentMessagesCache=msgs;
+    if(cardsEl){
+      cardsEl.innerHTML='<div class="summary-card"><small>Total Students</small><strong>'+Number(sum.totalStudents||0)+'</strong></div>'
+        +'<div class="summary-card"><small>Avg Attendance</small><strong style="color:#16805c;">'+Number(sum.avgAttendance||0).toFixed(1)+'%</strong></div>'
+        +'<div class="summary-card"><small>Low Attendance (&lt;75%)</small><strong style="color:#c92a2a;">'+Number(sum.lowAttendanceCount||0)+'</strong></div>'
+        +'<div class="summary-card"><small>Pending Fines</small><strong style="color:#856404;">₹'+Number(sum.totalPendingFines||0).toFixed(2)+'</strong></div>'
+        +'<div class="summary-card"><small>Parent Reports (Pending / Sent)</small><strong style="color:#2457c5;">'+Number(sum.pendingParentMessages||0)+' / '+Number(sum.sentParentMessages||0)+'</strong></div>';
+    }
+    if(badgeEl)badgeEl.textContent=Number(sum.pendingParentMessages||0)+" Waiting";
+    if(reportsEl){
+      reportsEl.innerHTML=msgs.length?msgs.map(m=>{
+        const isSent=String(m.status||"").toUpperCase()==="SENT_TO_PARENT";
+        return '<div class="admin-list-card" style="border-left:4px solid '+(isSent?"#16805c":"#2457c5")+';">'
+          +'<div class="leave-header"><div><strong>'+escapeHtml(m.registerNo||"-")+' — '+escapeHtml(m.studentName||"Student")+'</strong> <small>(Yr '+escapeHtml(m.year||"-")+' '+escapeHtml(m.section||"-")+')</small></div>'
+          +'<span class="leave-status '+(isSent?"status-approved":"status-faculty")+'">'+(isSent?"✓ Sent to Parent":"⏳ From Faculty · Ready to Send")+'</span></div>'
+          +'<p style="margin:6px 0 4px;"><strong>'+escapeHtml(m.title||"Student Details")+'</strong></p>'
+          +'<p style="margin:0 0 8px;white-space:pre-wrap;font-size:13.5px;">'+escapeHtml(m.message||"")+'</p>'
+          +'<div class="leave-header"><small>Submitted by <strong>'+escapeHtml(m.facultyName||"Faculty")+'</strong> · '+escapeHtml(formatDateOnly(m.createdAt))+(m.sentToParentAt?' · Sent: '+escapeHtml(formatDateOnly(m.sentToParentAt)):'')+'</small>'
+          +'<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">'
+          +(isSent?'':'<input id="hodNote_'+Number(m.id)+'" type="text" placeholder="Optional HOD note for parent..." style="margin:0;padding:7px 10px;width:210px;"><button type="button" class="admin-action-btn admin-approve-btn" onclick="forwardHodParentMessage('+Number(m.id)+')">📤 Send to Parent</button>')
+          +'</div></div></div>';
+      }).join(""):'<p class="empty-text">No student details sent by Faculty yet.</p>';
+    }
+    renderHodStudentsSummaryTable();
+  }catch(e){
+    if(tableEl)tableEl.innerHTML='<p class="empty-text">'+escapeHtml(e.message||"Unable to load summary.")+'</p>';
+  }
+}
+function renderHodStudentsSummaryTable(){
+  const tableEl=document.getElementById("hodStudentsSummaryTable");
+  if(!tableEl)return;
+  const q=(document.getElementById("hodSummarySearch")?.value||"").trim().toLowerCase();
+  const rows=hodStudentsSummaryRows.filter(s=>!q||String(s.name||"").toLowerCase().includes(q)||String(s.registerNo||"").toLowerCase().includes(q));
+  tableEl.innerHTML=rows.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Register No</th><th>Name</th><th>Year/Sec</th><th>Attendance</th><th>Subjects</th><th>Pending Fine</th><th>Leaves</th><th>Action</th></tr></thead><tbody>'
+    +rows.map(s=>{const pct=Number(s.attendancePct||0);return '<tr class="clickable-row" onclick="viewAdminStudent('+Number(s.id)+')"><td><strong>'+escapeHtml(s.registerNo||"-")+'</strong></td><td>'+escapeHtml(s.name||"-")+'</td><td>'+escapeHtml(s.year||"-")+' / '+escapeHtml(s.section||"-")+'</td><td><span class="leave-status '+(pct>=75?"status-approved":"status-rejected")+'">'+pct.toFixed(1)+'%</span></td><td>'+Number(s.subjectsCount||0)+'</td><td>₹'+Number(s.pendingFines||0).toFixed(2)+'</td><td>'+Number(s.leaveCount||0)+'</td><td><button type="button" class="admin-action-btn admin-view-btn" onclick="event.stopPropagation();viewAdminStudent('+Number(s.id)+')">Details</button></td></tr>'}).join("")
+    +'</tbody></table></div>':'<p class="empty-text">No students match filter.</p>';
+}
+async function forwardHodParentMessage(msgId,refreshStudentId=null){
+  const noteInput=document.getElementById("hodNote_"+msgId);
+  const hodNote=noteInput?noteInput.value.trim():"";
+  try{
+    await adminRequest("/api/admin/parent-messages/"+encodeURIComponent(msgId)+"/send",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({hodNote})});
+    await loadHodStudentsSummary();
+    if(refreshStudentId)await viewAdminStudent(refreshStudentId);
+    alert("Student details sent to Parent Portal!");
+  }catch(e){alert(e.message)}
+}
+async function sendHodDirectParentMessage(){
+  const studentId=document.getElementById("hodDirectParentStudent")?.value;
+  const title=(document.getElementById("hodDirectParentTitle")?.value||"").trim();
+  const message=(document.getElementById("hodDirectParentMessage")?.value||"").trim();
+  if(!studentId||!title||!message){alert("Select student, title, and message.");return}
+  try{
+    await adminRequest("/api/admin/parent-messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId:Number(studentId),title,message})});
+    document.getElementById("hodDirectParentTitle").value="";
+    document.getElementById("hodDirectParentMessage").value="";
+    await loadHodStudentsSummary();
+    alert("Message sent to Parent Portal!");
+  }catch(e){alert(e.message)}
+}
+async function loadHodQueries(){
+  const box=document.getElementById("hodQueriesList"),sumEl=document.getElementById("hodQuerySummaryCards");
+  if(!box)return;
+  try{
+    const rows=await adminRequest("/api/admin/queries?_ts="+Date.now());
+    hodQueriesCache=Array.isArray(rows)?rows:[];
+    const atHod=hodQueriesCache.filter(q=>String(q.currentStage||"").toUpperCase()==="HOD"&&String(q.status||"").toUpperCase()!=="SOLVED").length;
+    const going=hodQueriesCache.filter(q=>String(q.status||"").toUpperCase()==="GOING").length;
+    const solved=hodQueriesCache.filter(q=>String(q.status||"").toUpperCase()==="SOLVED").length;
+    if(sumEl){
+      sumEl.innerHTML='<div class="summary-card"><small>At HOD</small><strong style="color:#2457c5;">'+atHod+'</strong></div>'
+        +'<div class="summary-card"><small>Going</small><strong style="color:#856404;">'+going+'</strong></div>'
+        +'<div class="summary-card"><small>Solved</small><strong style="color:#16805c;">'+solved+'</strong></div>';
+    }
+    renderHodQueriesList();
+  }catch(e){box.innerHTML='<p class="empty-text">'+escapeHtml(e.message||"Unable to load queries.")+'</p>'}
+}
+function renderHodQueriesList(){
+  const box=document.getElementById("hodQueriesList");
+  if(!box)return;
+  const qText=(document.getElementById("hodQuerySearch")?.value||"").trim().toLowerCase();
+  const mode=document.getElementById("hodQueryStatusFilter")?.value||"";
+  const filtered=hodQueriesCache.filter(item=>{
+    const st=String(item.status||"PENDING").toUpperCase();
+    const hay=[item.registerNo,item.studentName,item.subject,item.title,item.description].map(v=>String(v||"").toLowerCase()).join(" ");
+    return(!qText||hay.includes(qText))&&(!mode||st===mode);
+  });
+  box.innerHTML=filtered.length?filtered.map(item=>{
+    const info=resolveQueryTrackInfo(item);
+    const isSolved=info.st==="SOLVED";
+    return '<div class="admin-list-card" style="border-left:4px solid '+(isSolved?"#16805c":"#2457c5")+';">'
+      +'<div class="leave-header"><div><strong>'+escapeHtml(item.registerNo||"-")+' — '+escapeHtml(item.studentName||"Student")+'</strong> <span class="role-pill">'+escapeHtml(item.subject||"General")+'</span></div>'
+      +'<span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></div>'
+      +'<p style="margin:6px 0 4px;"><strong>'+escapeHtml(item.title||"Query")+'</strong></p>'
+      +'<p style="margin:0 0 8px;">'+escapeHtml(item.description||"")+'</p>'
+      +(item.facultyReply?'<div class="leave-reason-box" style="margin-bottom:8px;"><strong>Faculty Note:</strong> '+escapeHtml(item.facultyReply)+'</div>':'')
+      +(isSolved?'<div class="leave-reason-box" style="margin-bottom:0;background:#eefaf4;"><strong>HOD Solution:</strong> '+escapeHtml(item.hodReply||"-")+'</div>'
+        :'<input id="hodQueryReply_'+Number(item.id)+'" type="text" placeholder="Enter HOD response / solution to return to Student..." value="'+escapeHtml(item.hodReply||"")+'" style="margin-bottom:8px;">'
+        +'<div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="admin-action-btn admin-view-btn" onclick="updateHodQueryStatus('+Number(item.id)+',&quot;GOING&quot;)">🔄 Mark Going</button>'
+        +'<button type="button" class="admin-action-btn admin-approve-btn" onclick="updateHodQueryStatus('+Number(item.id)+',&quot;SOLVED&quot;)">✅ Solve &amp; Return to Student</button></div>')
+      +'</div>';
+  }).join(""):'<p class="empty-text">No forwarded queries found.</p>';
+}
+async function updateHodQueryStatus(queryId,action){
+  const reply=(document.getElementById("hodQueryReply_"+queryId)?.value||"").trim();
+  if(action==="SOLVED"&&!reply){alert("Please enter HOD solution before returning to Student.");return}
+  try{
+    await adminRequest("/api/admin/queries/"+encodeURIComponent(queryId),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,reply})});
+    await loadHodQueries();
+    alert(action==="SOLVED"?"Query solved and returned to Student!":"Query marked as Going.");
+  }catch(e){alert(e.message)}
+}
+async function saveAdminAnnouncement(){const t=document.getElementById("adminAnnouncementTitle").value.trim(),m=document.getElementById("adminAnnouncementMessage").value.trim();if(!t||!m){alert("Enter title and message.");return}const fd=new FormData();fd.append("title",t);fd.append("message",m);try{await adminRequest("/api/admin/announcements",{method:"POST",body:fd});document.getElementById("adminAnnouncementTitle").value="";document.getElementById("adminAnnouncementMessage").value="";alert("Message sent.")}catch(e){alert(e.message)}}
+function updateHodEventComposerUi(){const cat=document.getElementById("adminEventCategory")?.value||"EVENT";const isCal=cat==="CALENDAR";const titleEl=document.getElementById("hodEventComposerTitle"),btnEl=document.getElementById("hodEventSubmitBtn"),nameInput=document.getElementById("adminEventTitle"),descInput=document.getElementById("adminEventDescription");if(titleEl)titleEl.textContent=isCal?"📅 Add Calendar Entry":"🎉 Add Event";if(btnEl)btnEl.textContent=isCal?"Add to Calendar":"Add Event";if(nameInput)nameInput.placeholder=isCal?"Calendar title (e.g., Internal Exam / Holiday)":"Event title";if(descInput)descInput.placeholder=isCal?"Calendar schedule details":"Event details"}
+async function saveAdminEvent(){const category=document.getElementById("adminEventCategory")?.value||"EVENT",t=document.getElementById("adminEventTitle").value.trim(),d=document.getElementById("adminEventDate").value;if(!t||!d){alert("Please enter title and date.");return}const fd=new FormData();fd.append("category",category);fd.append("title",t);fd.append("eventDate",d);fd.append("location",document.getElementById("adminEventLocation").value.trim());fd.append("description",document.getElementById("adminEventDescription").value.trim());const f=document.getElementById("adminEventFile")?.files[0];if(f)fd.append("file",f);try{await adminRequest("/api/admin/events",{method:"POST",body:fd});document.getElementById("adminEventTitle").value="";document.getElementById("adminEventDate").value="";document.getElementById("adminEventLocation").value="";document.getElementById("adminEventDescription").value="";if(document.getElementById("adminEventFile"))document.getElementById("adminEventFile").value="";alert(category==="CALENDAR"?"Calendar entry added.":"Event added.")}catch(e){alert(e.message)}}
+async function saveAdminAchievement(){const s=document.getElementById("adminAchievementStudent").value,t=document.getElementById("adminAchievementTitle").value.trim(),f=document.getElementById("adminAchievementFile").files[0];if(!s||!t||!f)return;const fd=new FormData();fd.append("studentId",s);fd.append("title",t);fd.append("description",document.getElementById("adminAchievementDescription").value.trim());fd.append("file",f);try{await adminRequest("/api/admin/achievements",{method:"POST",body:fd});alert("Achievement uploaded.")}catch(e){alert(e.message)}}
+async function saveAdminGallery(){const t=document.getElementById("adminGalleryTitle").value.trim(),f=document.getElementById("adminGalleryFile").files[0];if(!t||!f)return;const fd=new FormData();fd.append("title",t);fd.append("description",document.getElementById("adminGalleryDescription").value.trim());fd.append("file",f);try{await adminRequest("/api/admin/gallery",{method:"POST",body:fd});alert("Photo uploaded.")}catch(e){alert(e.message)}}
+async function saveAdminStudyMaterial(){const t=document.getElementById("adminStudyMaterialTitle").value.trim(),f=document.getElementById("adminStudyMaterialFile").files[0];if(!t||!f)return;const fd=new FormData();fd.append("title",t);fd.append("subject",document.getElementById("adminStudyMaterialSubject").value.trim());fd.append("description",document.getElementById("adminStudyMaterialDescription").value.trim());fd.append("file",f);try{await adminRequest("/api/admin/study-materials",{method:"POST",body:fd});alert("Study material uploaded.")}catch(e){alert(e.message)}}
+async function loadHodStudentMarks(){const s=document.getElementById("hodMarksStudent")?.value,l=document.getElementById("hodInternalMarksList");if(!s||!l)return;try{const rows=await adminRequest("/api/admin/internal-marks/"+encodeURIComponent(s));l.innerHTML=rows.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Subject</th><th>Int 1</th><th>Int 2</th><th>A1/A2/A3</th><th>Allocated</th><th>Avg / 45</th></tr></thead><tbody>'+rows.map(m=>{const i1=Number(m.internal1||0),i2=Number(m.internal2||0),meta=getAssignmentMeta(m,s),assign=resolveCombinedAssignment(meta.a1,meta.a2,meta.a3,m.assignment),avg45=computeAverageOutOf45(i1,i2,assign,300);return '<tr><td><strong>'+escapeHtml(m.subject)+'</strong></td><td>'+escapeHtml(i1)+'</td><td>'+escapeHtml(i2)+'</td><td>'+escapeHtml(meta.a1||"-")+' / '+escapeHtml(meta.a2||"-")+' / '+escapeHtml(meta.a3||"-")+'</td><td>'+(meta.allocated?"✓ Yes":"✗ No")+'</td><td><strong>'+avg45.toFixed(2)+' / 45</strong></td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No marks entered yet.</p>'}catch(e){}}
+async function saveHodInternalMarks(){const studentId=document.getElementById("hodMarksStudent").value,subject=document.getElementById("hodMarksSubject").value.trim(),internal1=document.getElementById("hodInternal1").value,internal2=document.getElementById("hodInternal2").value,a1=document.getElementById("hodAssign1")?.value??"",a2=document.getElementById("hodAssign2")?.value??"",a3=document.getElementById("hodAssign3")?.value??"",assignment=resolveCombinedAssignment(a1,a2,a3,document.getElementById("hodAssignment").value),assignmentGiven=Boolean(document.getElementById("hodAssignmentGiven")?.checked),marksAllocated=Boolean(document.getElementById("hodMarksAllocated")?.checked);if(!studentId||!subject||internal1===""||internal2===""){alert("Fill required fields.");return}try{await adminRequest("/api/admin/internal-marks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId:Number(studentId),subject,internal1:Number(internal1),internal2:Number(internal2),assignment:Number(assignment),assignment1:a1===""?null:Number(a1),assignment2:a2===""?null:Number(a2),assignment3:a3===""?null:Number(a3),assignmentGiven,marksAllocated})});setAssignmentTick(studentId,subject,assignmentGiven);saveAssignmentMeta(studentId,subject,{a1,a2,a3,allocated:marksAllocated});await loadHodStudentMarks();alert("Marks saved.")}catch(e){alert(e.message)}}
+async function loadAdminLeaves(){const c=document.getElementById("adminLeaveList");if(!c)return;try{const leaves=await adminRequest("/api/admin/leaves?_ts="+Date.now());adminLeavesCache=Array.isArray(leaves)?leaves:[];const pending=adminLeavesCache.filter(l=>["PENDING","FACULTY_APPROVED"].includes(String(l.status||"PENDING").toUpperCase())).length,approved=adminLeavesCache.filter(l=>String(l.status||"").toUpperCase()==="APPROVED").length;if(document.getElementById("pendingLeaveCount"))document.getElementById("pendingLeaveCount").textContent=pending+" Pending";if(document.getElementById("hodLeaveSummaryStats"))document.getElementById("hodLeaveSummaryStats").innerHTML='<div class="role-stat"><small>Total Applied</small><strong>'+adminLeavesCache.length+'</strong></div><div class="role-stat"><small>Pending</small><strong>'+pending+'</strong></div><div class="role-stat"><small>Approved</small><strong>'+approved+'</strong></div>';renderAdminLeavesList()}catch(e){c.innerHTML='<p class="empty-text">'+escapeHtml(e.message)+'</p>'}}
+function renderAdminLeavesList(){const c=document.getElementById("adminLeaveList");if(!c)return;const regQ=(document.getElementById("hodLeaveRegFilter")?.value||"").trim().toLowerCase(),statusQ=(document.getElementById("hodLeaveStatusFilter")?.value||"").trim().toUpperCase();const filtered=adminLeavesCache.filter(l=>{const st=String(l.status||"PENDING").toUpperCase(),reg=String(l.registerNo||l.register_no||"").toLowerCase(),nm=String(l.studentName||l.name||"").toLowerCase(),toD=String(l.to_date||l.toDate||"").trim();return(!regQ||reg.includes(regQ)||nm.includes(regQ))&&(!statusQ||(statusQ==="PENDING"?["PENDING","FACULTY_APPROVED"].includes(st):(statusQ==="RETURN_CHECK"?Boolean(toD):st===statusQ)))});c.innerHTML=filtered.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Student</th><th>Dates</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>'+filtered.map(l=>{const info=resolveLeaveTrackInfo(l),st=info.st,f=info.f,t=info.t;const act=["PENDING","FACULTY_APPROVED"].includes(st)?'<button type="button" class="admin-action-btn admin-approve-btn" onclick="updateAdminLeave('+Number(l.id)+',&quot;APPROVED&quot;)">Approve</button><button type="button" class="admin-action-btn admin-reject-btn" onclick="openLeaveRejectModal('+Number(l.id)+')">Reject</button>':'<span class="empty-text">'+escapeHtml(info.badgeText)+'</span>';return '<tr><td><strong>'+escapeHtml(l.registerNo||"-")+'</strong><br><small>'+escapeHtml(l.studentName||"")+'</small></td><td>From: '+escapeHtml(f)+'<br>Return/To: '+escapeHtml(t||"-")+'</td><td>'+escapeHtml(l.reason||"")+'</td><td><span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></td><td>'+act+'</td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No matching leaves.</p>'}
+function openLeaveRejectModal(id){leaveRejectId=id;document.getElementById("hodRejectReason").value="";document.getElementById("leaveRejectModal").style.display="flex"}
+function closeLeaveRejectModal(){leaveRejectId=null;document.getElementById("leaveRejectModal").style.display="none"}
+async function confirmRejectLeave(){const r=document.getElementById("hodRejectReason").value.trim();if(!r||!leaveRejectId)return;try{await adminRequest("/api/admin/leaves/"+encodeURIComponent(leaveRejectId)+"/status",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"REJECTED",hodReason:r})});closeLeaveRejectModal();await loadAdminLeaves();alert("Leave rejected.")}catch(e){alert(e.message)}}
+async function updateAdminLeave(id,status){try{await adminRequest("/api/admin/leaves/"+encodeURIComponent(id)+"/status",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({status})});await loadAdminLeaves();alert("Leave updated.")}catch(e){alert(e.message)}}
+
+const FACULTY_CARDS=["facultyStudentsCard","facultyAttendanceCard","facultyFineCard","facultyLeaveCard","facultyMarksCard","facultyParentReportCard","facultyQueriesCard"];
+const FACULTY_CARD_TITLES={facultyStudentsCard:"👥 My Students",facultyAttendanceCard:"📅 Attendance",facultyFineCard:"💳 Fine Add",facultyLeaveCard:"🏖️ Leave Requests",facultyMarksCard:"📊 Student Marks",facultyParentReportCard:"📨 Send to Parent",facultyQueriesCard:"❓ Student Queries"};
+function setFacultyNotice(msg){const b=document.getElementById("facultyErrorBanner");if(!b)return;if(msg){b.textContent=msg;b.style.display="block";}else{b.textContent="";b.style.display="none";}}
+function openFacultyView(cardId){const hv=document.getElementById("facultyHomeView"),dv=document.getElementById("facultyDetailView"),dt=document.getElementById("facultyDetailTitle");if(hv)hv.style.display="none";if(dv)dv.style.display="block";if(dt)dt.textContent=FACULTY_CARD_TITLES[cardId]||"Faculty Module";FACULTY_CARDS.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display=id===cardId?"block":"none"});document.querySelectorAll(".faculty-subtab").forEach(b=>b.classList.toggle("active",b.dataset.card===cardId));if(cardId==="facultyStudentsCard")renderFacultyStudentsList();if(cardId==="facultyAttendanceCard")loadFacultyAttendance();if(cardId==="facultyFineCard")loadFacultyFines();if(cardId==="facultyLeaveCard")loadFacultyLeaves();if(cardId==="facultyMarksCard")loadFacultyStudentMarks();if(cardId==="facultyParentReportCard")loadFacultyParentMessages();if(cardId==="facultyQueriesCard")loadFacultyQueries();window.scrollTo({top:0,behavior:"smooth"})}
+function closeFacultyView(){const dv=document.getElementById("facultyDetailView"),hv=document.getElementById("facultyHomeView");if(dv)dv.style.display="none";if(hv)hv.style.display="block";window.scrollTo({top:0,behavior:"smooth"})}
+function populateFacultyStudentDropdowns(){const opts='<option value="">Select student</option>'+facultyStudentsCache.map(s=>'<option value="'+s.id+'">'+escapeHtml(s.registerNo||"")+' - '+escapeHtml(s.name||"")+'</option>').join("");if(document.getElementById("facultyFineStudent"))document.getElementById("facultyFineStudent").innerHTML=opts;if(document.getElementById("facultyMarksStudent"))document.getElementById("facultyMarksStudent").innerHTML=opts;if(document.getElementById("facultyParentStudent"))document.getElementById("facultyParentStudent").innerHTML=opts;const years=[...new Set(facultyStudentsCache.map(s=>String(s.year||"").trim()).filter(Boolean))].sort(),sections=[...new Set(facultyStudentsCache.map(s=>String(s.section||"").trim()).filter(Boolean))].sort();if(document.getElementById("facultyStudentYearFilter"))document.getElementById("facultyStudentYearFilter").innerHTML='<option value="">All Years</option>'+years.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>').join("");if(document.getElementById("facultyStudentSectionFilter"))document.getElementById("facultyStudentSectionFilter").innerHTML='<option value="">All Sections</option>'+sections.map(v=>'<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>').join("")}
+async function loadFacultyPortal(){
+  setFacultyNotice("");
+  const di=document.getElementById("facultyAttendanceDate");
+  if(di&&!di.value)di.value=new Date().toISOString().slice(0,10);
+  try{
+    const s=await adminRequest("/api/faculty/students?_ts="+Date.now());
+    facultyStudentsCache=Array.isArray(s)?s:[];
+    populateFacultyStudentDropdowns();
+    renderFacultyStudentsList();
+    await Promise.allSettled([loadFacultyFines(),loadFacultyLeaves(),loadFacultyParentMessages(),loadFacultyQueries()]);
+  }catch(e){
+    console.error("Failed to load faculty portal:",e);
+    const msg=String(e&&e.message||"Unable to load faculty data.");
+    setFacultyNotice("Faculty API issue: "+msg);
+    if(msg.toLowerCase().includes("login")||msg.includes("401")){
+      localStorage.removeItem("portalSession");
+    }
+  }
+}
+function renderFacultyStudentsList(){const c=document.getElementById("facultyStudentsList");if(!c)return;const q=(document.getElementById("facultyStudentSearch")?.value||"").trim().toLowerCase(),y=document.getElementById("facultyStudentYearFilter")?.value||"",sec=document.getElementById("facultyStudentSectionFilter")?.value||"";const filtered=facultyStudentsCache.filter(s=>(!q||String(s.name||"").toLowerCase().includes(q)||String(s.registerNo||"").toLowerCase().includes(q))&&(!y||String(s.year||"")===y)&&(!sec||String(s.section||"")===sec));c.innerHTML=filtered.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Register No</th><th>Name</th><th>Department</th><th>Year</th><th>Section</th><th>Details</th></tr></thead><tbody>'+filtered.map(s=>'<tr class="clickable-row" onclick="openFacultyStudentSnapshot('+Number(s.id)+')"><td><strong>'+escapeHtml(s.registerNo||"-")+'</strong></td><td>'+escapeHtml(s.name||"-")+'</td><td>'+escapeHtml(s.department||"-")+'</td><td>'+escapeHtml(s.year||"-")+'</td><td>'+escapeHtml(s.section||"-")+'</td><td><button type="button" class="role-btn secondary" onclick="event.stopPropagation();openFacultyStudentSnapshot('+Number(s.id)+')">View Details</button> <button type="button" class="role-btn" onclick="event.stopPropagation();openFacultyParentReportForStudent('+Number(s.id)+')">Send to Parent</button></td></tr>').join("")+'</tbody></table></div>':'<p class="empty-text">No students match filters.</p>'}
+async function openFacultyStudentSnapshot(id){
+  const box=document.getElementById("adminStudentProfileContent");
+  const modal=document.getElementById("adminStudentProfileModal");
+  if(!box||!modal)return;
+  const cached=facultyStudentsCache.find(x=>String(x.id)===String(id))||{};
+  box.innerHTML='<p class="empty-text">Loading full student details for '+escapeHtml(cached.name||"Student")+'...</p>';
+  modal.style.display="flex";
+  try{
+    const d=await adminRequest("/api/faculty/students/"+encodeURIComponent(id)+"/details?_ts="+Date.now());
+    box.innerHTML=renderStudentFullDetailsMarkup(d)
+      +'<div style="margin-top:8px;text-align:right;"><button type="button" class="role-btn success" onclick="closeAdminStudentProfile();openFacultyParentReportForStudent('+Number(id)+',true)">📨 Send Details to HOD → Parent</button></div>';
+  }catch(e){
+    box.innerHTML='<div class="portal-notice">'+(escapeHtml(e.message||"Unable to load student details."))+'</div>'
+      +renderStudentFullDetailsMarkup({student:cached,attendance:{},marks:[],fines:[],leaves:[]})
+      +'<div style="margin-top:8px;text-align:right;"><button type="button" class="role-btn success" onclick="closeAdminStudentProfile();openFacultyParentReportForStudent('+Number(id)+',true)">📨 Send Details to HOD → Parent</button></div>';
+  }
+}
+function openFacultyParentReportForStudent(id,autoFill=true){
+  openFacultyView("facultyParentReportCard");
+  const sel=document.getElementById("facultyParentStudent");
+  if(sel)sel.value=String(id);
+  if(autoFill)autofillFacultyParentSummary();
+}
+async function autofillFacultyParentSummary(){
+  const sid=document.getElementById("facultyParentStudent")?.value;
+  if(!sid){alert("Please select a student first.");return}
+  try{
+    const d=await adminRequest("/api/faculty/students/"+encodeURIComponent(sid)+"/details?_ts="+Date.now());
+    const s=(d&&d.student)||{},att=(d&&d.attendance)||{},marks=Array.isArray(d&&d.marks)?d.marks:[],pendingFine=Number(d?.pendingFineTotal||0),leaves=Array.isArray(d&&d.leaves)?d.leaves:[];
+    const marksLine=marks.length?marks.map(m=>m.subject+": "+computeAverageOutOf45(m.internal1,m.internal2,resolveCombinedAssignment(m.assignment1,m.assignment2,m.assignment3,m.assignment),300).toFixed(1)+"/45").join(", "):"No marks entered";
+    document.getElementById("facultyParentTitle").value="Student Progress Report — "+(s.name||"Student")+" ("+(s.registerNo||"")+")";
+    document.getElementById("facultyParentMessage").value=
+      "Student: "+(s.name||"-")+" ("+(s.registerNo||"-")+")\n"+
+      "Department/Year/Sec: "+(s.department||"-")+" · Year "+(s.year||"-")+" · Sec "+(s.section||"-")+"\n"+
+      "Attendance: "+Number(att.percentage||0).toFixed(1)+"% ("+(att.presentDays||0)+"/"+(att.totalDays||0)+" days)\n"+
+      "Internal Marks: "+marksLine+"\n"+
+      "Pending Fine: ₹"+pendingFine.toFixed(2)+"\n"+
+      "Leave Applications: "+leaves.length;
+  }catch(e){alert(e.message||"Unable to load student summary.")}
+}
+async function loadFacultyParentMessages(){
+  const box=document.getElementById("facultyParentMessagesList");
+  if(!box)return;
+  try{
+    const rows=await adminRequest("/api/faculty/parent-messages?_ts="+Date.now());
+    const msgs=Array.isArray(rows)?rows:[];
+    box.innerHTML=msgs.length?msgs.map(m=>{
+      const isSent=String(m.status||"").toUpperCase()==="SENT_TO_PARENT";
+      return '<div class="admin-list-card" style="border-left:4px solid '+(isSent?"#16805c":"#2457c5")+';">'
+        +'<div class="leave-header"><strong>'+escapeHtml(m.registerNo||"-")+' — '+escapeHtml(m.studentName||"Student")+'</strong>'
+        +'<span class="leave-status '+(isSent?"status-approved":"status-faculty")+'">'+(isSent?"✓ Sent to Parent":"⏳ In HOD Box")+'</span></div>'
+        +'<p style="margin:6px 0 4px;"><strong>'+escapeHtml(m.title||"Update")+'</strong></p>'
+        +'<p style="margin:0 0 6px;white-space:pre-wrap;font-size:13px;">'+escapeHtml(m.message||"")+'</p>'
+        +(m.hodNote?'<small><strong>HOD Note:</strong> '+escapeHtml(m.hodNote)+'</small><br>':'')
+        +'<small>Submitted: '+escapeHtml(formatDateOnly(m.createdAt))+(m.sentToParentAt?' · Delivered to Parent: '+escapeHtml(formatDateOnly(m.sentToParentAt)):'')+'</small></div>';
+    }).join(""):'<p class="empty-text">No student reports sent yet.</p>';
+  }catch(e){box.innerHTML='<p class="empty-text">Unable to load sent reports.</p>'}
+}
+async function submitFacultyParentMessage(){
+  const studentId=document.getElementById("facultyParentStudent")?.value;
+  const title=(document.getElementById("facultyParentTitle")?.value||"").trim();
+  const message=(document.getElementById("facultyParentMessage")?.value||"").trim();
+  if(!studentId||!title||!message){alert("Select student, title and details message.");return}
+  try{
+    await adminRequest("/api/faculty/parent-messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId:Number(studentId),title,message})});
+    document.getElementById("facultyParentTitle").value="";
+    document.getElementById("facultyParentMessage").value="";
+    await loadFacultyParentMessages();
+    alert("Student details sent to HOD box! HOD can forward it to the Parent.");
+  }catch(e){alert(e.message)}
+}
+async function loadFacultyQueries(){
+  const box=document.getElementById("facultyQueriesList"),sumEl=document.getElementById("facultyQuerySummaryCards");
+  if(!box)return;
+  try{
+    const rows=await adminRequest("/api/faculty/queries?_ts="+Date.now());
+    facultyQueriesCache=Array.isArray(rows)?rows:[];
+    const pen=facultyQueriesCache.filter(q=>String(q.status||"PENDING").toUpperCase()==="PENDING").length;
+    const going=facultyQueriesCache.filter(q=>String(q.status||"").toUpperCase()==="GOING").length;
+    const solved=facultyQueriesCache.filter(q=>String(q.status||"").toUpperCase()==="SOLVED").length;
+    if(sumEl){
+      sumEl.innerHTML='<div class="summary-card"><small>Total</small><strong>'+facultyQueriesCache.length+'</strong></div>'
+        +'<div class="summary-card"><small>Pending</small><strong style="color:#856404;">'+pen+'</strong></div>'
+        +'<div class="summary-card"><small>Going</small><strong style="color:#2457c5;">'+going+'</strong></div>'
+        +'<div class="summary-card"><small>Solved</small><strong style="color:#16805c;">'+solved+'</strong></div>';
+    }
+    renderFacultyQueriesList();
+  }catch(e){box.innerHTML='<p class="empty-text">Unable to load student queries.</p>'}
+}
+function renderFacultyQueriesList(){
+  const box=document.getElementById("facultyQueriesList");
+  if(!box)return;
+  const qText=(document.getElementById("facultyQuerySearch")?.value||"").trim().toLowerCase();
+  const mode=document.getElementById("facultyQueryStatusFilter")?.value||"";
+  const filtered=facultyQueriesCache.filter(item=>{
+    const st=String(item.status||"PENDING").toUpperCase();
+    const hay=[item.registerNo,item.studentName,item.subject,item.title,item.description].map(v=>String(v||"").toLowerCase()).join(" ");
+    return(!qText||hay.includes(qText))&&(!mode||st===mode);
+  });
+  box.innerHTML=filtered.length?filtered.map(item=>{
+    const info=resolveQueryTrackInfo(item);
+    const isSolved=info.st==="SOLVED";
+    const atHod=info.stage==="HOD"&&!isSolved;
+    return '<div class="admin-list-card" style="border-left:4px solid '+(isSolved?"#16805c":(info.st==="GOING"?"#2457c5":"#f59e0b"))+';">'
+      +'<div class="leave-header"><div><strong>'+escapeHtml(item.registerNo||"-")+' — '+escapeHtml(item.studentName||"Student")+'</strong> <span class="role-pill">'+escapeHtml(item.subject||"General")+'</span></div>'
+      +'<span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></div>'
+      +'<p style="margin:6px 0 4px;"><strong>'+escapeHtml(item.title||"Query")+'</strong></p>'
+      +'<p style="margin:0 0 8px;">'+escapeHtml(item.description||"")+'</p>'
+      +(isSolved?'<div class="leave-reason-box" style="margin-bottom:0;background:#eefaf4;"><strong>Resolved:</strong> '+escapeHtml(item.hodReply||item.facultyReply||"-")+'</div>'
+        :(atHod?'<div class="leave-reason-box" style="margin-bottom:0;"><strong>Forwarded to HOD:</strong> '+escapeHtml(item.facultyReply||"Waiting for HOD review")+'</div>'
+          :'<input id="facQueryReply_'+Number(item.id)+'" type="text" class="role-input" style="margin-bottom:8px;" placeholder="Enter Faculty reply / note..." value="'+escapeHtml(item.facultyReply||"")+'">'
+          +'<div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="role-btn secondary" onclick="updateFacultyQueryStatus('+Number(item.id)+',&quot;GOING&quot;)">🔄 Mark Going</button>'
+          +'<button type="button" class="role-btn" onclick="updateFacultyQueryStatus('+Number(item.id)+',&quot;FORWARD_HOD&quot;)">📤 Send to HOD</button>'
+          +'<button type="button" class="role-btn success" onclick="updateFacultyQueryStatus('+Number(item.id)+',&quot;SOLVED&quot;)">✅ Mark Solved</button></div>'))
+      +'</div>';
+  }).join(""):'<p class="empty-text">No matching student queries.</p>';
+}
+async function updateFacultyQueryStatus(queryId,action){
+  const reply=(document.getElementById("facQueryReply_"+queryId)?.value||"").trim();
+  if(action==="SOLVED"&&!reply){alert("Please enter a solution/reply before marking Solved.");return}
+  try{
+    await adminRequest("/api/faculty/queries/"+encodeURIComponent(queryId),{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,reply})});
+    await loadFacultyQueries();
+    alert(action==="FORWARD_HOD"?"Query forwarded to HOD!":(action==="SOLVED"?"Query marked Solved & returned to Student!":"Query marked Going."));
+  }catch(e){alert(e.message)}
+}
+let hodAttendanceCache=[],hodAttendanceDateLoaded="";
+function renderAbsentStudentsCard(absentRows,dateStr,showParentPhone=false){
+  const list=Array.isArray(absentRows)?absentRows:[];
+  const absenteesHtml=list.length
+    ? '<div class="data-list">'+list.map((r,idx)=>{
+        const phoneTxt=(showParentPhone&&r.parentPhone)?'<span class="empty-text"> · Parent: '+escapeHtml(r.parentPhone)+'</span>':"";
+        return '<div class="parent-card-item" style="border-left:4px solid #c92a2a;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong>'+(idx+1)+'. '+escapeHtml(r.studentName||r.name||"-")+'</strong> <span class="empty-text">('+escapeHtml(r.registerNo||"-")+(r.year?' · Yr '+escapeHtml(r.year)+' '+escapeHtml(r.section||""):'')+')</span>'+phoneTxt+'</div><div style="display:flex;gap:8px;align-items:center;"><span class="leave-status status-rejected">ABSENT</span></div></div>';
+      }).join("")+'</div>'
+    : '<p class="empty-text" style="margin:0;">🎉 No absentees marked for '+escapeHtml(formatDateOnly(dateStr))+'. </p>';
+  return '<div class="parent-report-box" style="border-left:4px solid #c92a2a;margin-bottom:0;">'
+    +'<div class="admin-section-header" style="margin-bottom:10px;"><div><h3 style="margin:0;">🚨 Today\'s Absent Students ('+escapeHtml(formatDateOnly(dateStr))+')</h3><p class="empty-text" style="margin:2px 0 0;">Count &amp; names of students marked Absent.</p></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><span class="leave-status status-rejected">'+list.length+' Absent</span></div></div>'
+    +absenteesHtml+'</div>';
+}
+function renderAttendanceSummaryWithAbsentees(rows,dateStr,opts={}){
+  const list=Array.isArray(rows)?rows:[];
+  const presentRows=list.filter(r=>String(r.status||"").toUpperCase()==="PRESENT");
+  const allAbsentRows=list.filter(r=>String(r.status||"").toUpperCase()==="ABSENT");
+  const notMarkedCount=list.length-presentRows.length-allAbsentRows.length;
+  const q=String(opts&&opts.absentQuery||"").trim().toLowerCase();
+  const visibleAbsentRows=q?allAbsentRows.filter(r=>String(r.registerNo||"").toLowerCase().includes(q)||String(r.studentName||r.name||"").toLowerCase().includes(q)):allAbsentRows;
+  return '<div class="summary-cards-grid">'
+    +'<div class="summary-card"><small>Total Students</small><strong>'+list.length+'</strong></div>'
+    +'<div class="summary-card"><small>Present ('+escapeHtml(formatDateOnly(dateStr))+')</small><strong style="color:#16805c;">'+presentRows.length+'</strong></div>'
+    +'<div class="summary-card"><small>Absent ('+escapeHtml(formatDateOnly(dateStr))+')</small><strong style="color:#c92a2a;">'+allAbsentRows.length+'</strong></div>'
+    +'<div class="summary-card"><small>Not Marked</small><strong style="color:#856404;">'+notMarkedCount+'</strong></div>'
+    +'</div>'
+    +renderAbsentStudentsCard(visibleAbsentRows,dateStr,Boolean(opts&&opts.showParentPhone));
+}
+function renderHodAbsentOnlyView(){
+  const sumBox=document.getElementById("hodAttendanceSummaryBoxes");
+  if(!sumBox)return;
+  const q=(document.getElementById("hodAttendanceSearch")?.value||"").trim();
+  sumBox.innerHTML=renderAttendanceSummaryWithAbsentees(hodAttendanceCache,hodAttendanceDateLoaded,{showParentPhone:true,absentQuery:q});
+}
+async function loadHodTodayAttendance(){
+  const di=document.getElementById("hodAttendanceDate");
+  if(di&&!di.value)di.value=new Date().toISOString().slice(0,10);
+  const d=di?di.value:new Date().toISOString().slice(0,10);
+  const sumBox=document.getElementById("hodAttendanceSummaryBoxes");
+  try{
+    const res=await adminRequest("/api/admin/attendance?date="+encodeURIComponent(d)+"&_ts="+Date.now());
+    hodAttendanceCache=Array.isArray(res&&res.records)?res.records:[];
+    hodAttendanceDateLoaded=(res&&res.date)||d;
+    renderHodAbsentOnlyView();
+  }catch(e){
+    if(sumBox)sumBox.innerHTML='<p class="empty-text">'+escapeHtml(e.message||"Unable to load today attendance.")+'</p>';
+  }
+}
+async function loadFacultyAttendance(){const d=document.getElementById("facultyAttendanceDate")?.value||new Date().toISOString().slice(0,10);try{const rows=await adminRequest("/api/faculty/attendance?date="+encodeURIComponent(d));facultyAttendanceRecords={};(Array.isArray(rows)?rows:[]).forEach(r=>{const sid=r.studentId??r.student_id;if(sid!=null)facultyAttendanceRecords[String(sid)]=r});renderFacultyAttendanceList()}catch(e){setFacultyNotice("Attendance load issue: "+(e.message||"Failed"))}}
+function renderFacultyAttendanceList(){
+  const l=document.getElementById("facultyAttendanceList"),bottom=document.getElementById("facultyAttendanceBottomSummary");
+  if(!l)return;
+  const dateVal=document.getElementById("facultyAttendanceDate")?.value||new Date().toISOString().slice(0,10);
+  const regQ=(document.getElementById("facultyAttendanceRegFilter")?.value||"").trim().toLowerCase(),statusQ=(document.getElementById("facultyAttendanceStatusFilter")?.value||"").trim().toUpperCase();
+  const filtered=facultyStudentsCache.filter(s=>{const r=facultyAttendanceRecords[String(s.id)]||{},st=String(r.status||"NOT_MARKED").toUpperCase();return(!regQ||String(s.registerNo||"").toLowerCase().includes(regQ)||String(s.name||"").toLowerCase().includes(regQ))&&(!statusQ||st===statusQ)});
+  l.innerHTML=filtered.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Register No</th><th>Student</th><th>Monthly %</th><th>Status</th><th>Mark</th></tr></thead><tbody>'+filtered.map(s=>{const r=facultyAttendanceRecords[String(s.id)]||{},st=String(r.status||"NOT_MARKED").toUpperCase(),pct=r.percentage==null?"-":Number(r.percentage).toFixed(1)+"%";return '<tr><td><strong>'+escapeHtml(s.registerNo||"-")+'</strong></td><td>'+escapeHtml(s.name||"-")+'</td><td>'+escapeHtml(pct)+'</td><td><span class="role-pill">'+escapeHtml(st)+'</span></td><td><button type="button" class="role-btn success" onclick="markFacultyAttendance('+Number(s.id)+',&quot;PRESENT&quot;)">Present</button> <button type="button" class="role-btn danger" onclick="markFacultyAttendance('+Number(s.id)+',&quot;ABSENT&quot;)">Absent</button></td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No students match filter.</p>';
+  if(bottom){
+    const allRows=facultyStudentsCache.map(s=>{const r=facultyAttendanceRecords[String(s.id)]||{};return{studentId:s.id,registerNo:s.registerNo,studentName:s.name,year:s.year,section:s.section,status:r.status||"NOT_MARKED"}});
+    bottom.innerHTML=renderAttendanceSummaryWithAbsentees(allRows,dateVal);
+  }
+}
+async function markFacultyAttendance(studentId,status){const dateVal=document.getElementById("facultyAttendanceDate")?.value||new Date().toISOString().slice(0,10);try{await adminRequest("/api/faculty/attendance/record",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId,date:dateVal,status})});await loadFacultyAttendance()}catch(e){alert(e.message)}}
+async function loadFacultyFines(){try{const r=await adminRequest("/api/faculty/fines");facultyFinesCache=Array.isArray(r)?r:[];renderFacultyFines()}catch(e){}}
+async function addFacultyFineRecord(){const studentId=document.getElementById("facultyFineStudent")?.value,reason=(document.getElementById("facultyFineReason")?.value||"").trim(),amount=Number(document.getElementById("facultyFineAmount")?.value||0);if(!studentId||!reason||amount<=0){alert("Select student, reason and amount.");return}try{await adminRequest("/api/faculty/fines",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId:Number(studentId),reason,amount})});document.getElementById("facultyFineReason").value="";document.getElementById("facultyFineAmount").value="";await loadFacultyFines();alert("Fine added.")}catch(e){alert(e.message)}}
+async function toggleFacultyFineStatus(fineId,nextStatus){try{await adminRequest("/api/faculty/fines/"+encodeURIComponent(fineId)+"/status",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:nextStatus})});await loadFacultyFines()}catch(e){alert(e.message)}}
+function renderFacultyFines(){const pending=facultyFinesCache.filter(f=>String(f.status||"PENDING").toUpperCase()==="PENDING").reduce((a,f)=>a+Number(f.amount||0),0),paid=facultyFinesCache.filter(f=>String(f.status||"").toUpperCase()==="PAID").reduce((a,f)=>a+Number(f.amount||0),0);document.getElementById("facultyFineSummaryStats").innerHTML='<div class="role-stat"><small>Pending</small><strong>₹'+pending.toFixed(2)+'</strong></div><div class="role-stat"><small>Paid</small><strong>₹'+paid.toFixed(2)+'</strong></div><div class="role-stat"><small>Records</small><strong>'+facultyFinesCache.length+'</strong></div>';document.getElementById("facultyFineList").innerHTML=facultyFinesCache.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Student</th><th>Register No</th><th>Reason</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody>'+facultyFinesCache.map(f=>{const paidNow=String(f.status||"").toUpperCase()==="PAID";const nextSt=paidNow?"PENDING":"PAID";return '<tr><td>'+escapeHtml(f.studentName||"-")+'</td><td>'+escapeHtml(f.registerNo||"-")+'</td><td>'+escapeHtml(f.reason||"-")+'</td><td>₹'+Number(f.amount||0).toFixed(2)+'</td><td>'+escapeHtml(f.status||"PENDING")+'</td><td><button type="button" class="role-btn '+(paidNow?"secondary":"success")+'" onclick="toggleFacultyFineStatus(&quot;'+escapeJsSingle(f.id)+'&quot;,&quot;'+nextSt+'&quot;)">'+(paidNow?"Mark Pending":"Mark Paid")+'</button></td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No fine records found.</p>'}
+async function loadFacultyLeaves(){const box=document.getElementById("facultyLeaveList");try{const l=await adminRequest("/api/faculty/leaves");facultyLeavesCache=Array.isArray(l)?l:[];const p=facultyLeavesCache.filter(x=>String(x.status||"PENDING").toUpperCase()==="PENDING").length,a=facultyLeavesCache.filter(x=>["FACULTY_APPROVED","APPROVED"].includes(String(x.status||"").toUpperCase())).length;if(document.getElementById("facultyLeaveSummaryStats"))document.getElementById("facultyLeaveSummaryStats").innerHTML='<div class="role-stat"><small>Total</small><strong>'+facultyLeavesCache.length+'</strong></div><div class="role-stat"><small>Pending</small><strong>'+p+'</strong></div><div class="role-stat"><small>Approved / Forwarded</small><strong>'+a+'</strong></div>';renderFacultyLeavesList()}catch(e){if(box)box.innerHTML='<p class="empty-text">Unable to load leaves.</p>'}}
+function renderFacultyLeavesList(){const box=document.getElementById("facultyLeaveList");if(!box)return;const regQ=(document.getElementById("facultyLeaveRegFilter")?.value||"").trim().toLowerCase(),statusQ=(document.getElementById("facultyLeaveStatusFilter")?.value||"").trim().toUpperCase();const filtered=facultyLeavesCache.filter(l=>{const st=String(l.status||"PENDING").toUpperCase(),reg=String(l.registerNo||"").toLowerCase(),nm=String(l.studentName||"").toLowerCase(),toD=String(l.toDate||l.to_date||"").trim();const matchStatus=!statusQ||(statusQ==="RETURN_CHECK"?Boolean(toD):(statusQ==="APPROVED"?["FACULTY_APPROVED","APPROVED"].includes(st):st===statusQ));return(!regQ||reg.includes(regQ)||nm.includes(regQ))&&matchStatus});box.innerHTML=filtered.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Student</th><th>Dates</th><th>Reason</th><th>Status</th><th>Action</th></tr></thead><tbody>'+filtered.map(l=>{const info=resolveLeaveTrackInfo(l),st=info.st,f=info.f,t=info.t;const act=st==="PENDING"?'<button type="button" class="role-btn success" onclick="decideFacultyLeave('+Number(l.id)+',&quot;APPROVED&quot;)">Approve &amp; Send to HOD</button> <button type="button" class="role-btn danger" onclick="decideFacultyLeave('+Number(l.id)+',&quot;REJECTED&quot;)">Reject</button>':'<span class="empty-text">'+(st==="FACULTY_APPROVED"?"Sent to HOD":escapeHtml(info.badgeText))+'</span>';return '<tr><td><strong>'+escapeHtml(l.registerNo||"-")+'</strong><br><small>'+escapeHtml(l.studentName||"-")+'</small></td><td>From: '+escapeHtml(f)+'<br>Return/To: '+escapeHtml(t||"-")+'</td><td>'+escapeHtml(l.reason||"")+'</td><td><span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></td><td>'+act+'</td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No matching leaves.</p>'}
+async function decideFacultyLeave(leaveId,status){try{await adminRequest("/api/faculty/leaves/"+encodeURIComponent(leaveId)+"/status",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({status})});await loadFacultyLeaves()}catch(e){alert(e.message)}}
+async function loadFacultyStudentMarks(){const s=document.getElementById("facultyMarksStudent")?.value,l=document.getElementById("facultyMarksList");if(!l)return;if(!s){l.innerHTML='<p class="empty-text">Select a student to view saved marks.</p>';return}try{const rows=await adminRequest("/api/faculty/internal-marks/"+encodeURIComponent(s));l.innerHTML=rows.length?'<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Subject</th><th>Int 1</th><th>Int 2</th><th>A1/A2/A3</th><th>Allocated</th><th>Avg / 45</th></tr></thead><tbody>'+rows.map(m=>{const i1=Number(m.internal1||0),i2=Number(m.internal2||0),meta=getAssignmentMeta(m,s),assign=resolveCombinedAssignment(meta.a1,meta.a2,meta.a3,m.assignment),avg45=computeAverageOutOf45(i1,i2,assign,300);return '<tr><td><strong>'+escapeHtml(m.subject||"")+'</strong></td><td>'+escapeHtml(i1)+'</td><td>'+escapeHtml(i2)+'</td><td>'+escapeHtml(meta.a1||"-")+' / '+escapeHtml(meta.a2||"-")+' / '+escapeHtml(meta.a3||"-")+'</td><td>'+(meta.allocated?"✓ Yes":"✗ No")+'</td><td><strong>'+avg45.toFixed(2)+' / 45</strong></td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty-text">No marks entered yet.</p>'}catch(e){}}
+async function saveFacultyStudentMarks(){const studentId=document.getElementById("facultyMarksStudent")?.value,subject=(document.getElementById("facultyMarksSubject")?.value||"").trim(),internal1=document.getElementById("facultyInternal1")?.value,internal2=document.getElementById("facultyInternal2")?.value,a1=document.getElementById("facultyAssign1")?.value??"",a2=document.getElementById("facultyAssign2")?.value??"",a3=document.getElementById("facultyAssign3")?.value??"",assignment=resolveCombinedAssignment(a1,a2,a3,document.getElementById("facultyAssignment")?.value),assignmentGiven=Boolean(document.getElementById("facultyAssignmentGiven")?.checked),marksAllocated=Boolean(document.getElementById("facultyMarksAllocated")?.checked);if(!studentId||!subject||internal1===""||internal2===""){alert("Fill required fields.");return}try{await adminRequest("/api/faculty/internal-marks",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId:Number(studentId),subject,internal1:Number(internal1),internal2:Number(internal2),assignment:Number(assignment),assignment1:a1===""?null:Number(a1),assignment2:a2===""?null:Number(a2),assignment3:a3===""?null:Number(a3),assignmentGiven,marksAllocated})});setAssignmentTick(studentId,subject,assignmentGiven);saveAssignmentMeta(studentId,subject,{a1,a2,a3,allocated:marksAllocated});await loadFacultyStudentMarks();alert("Student marks saved!")}catch(e){alert(e.message)}}
+
+function setParentNotice(msg){const b=document.getElementById("parentErrorBanner");if(!b)return;if(msg){b.textContent=msg;b.style.display="block";}else{b.textContent="";b.style.display="none";}}
+async function loadParentPortal(){
+  setParentNotice("");
+  const setHtml=(id,val)=>{const el=document.getElementById(id);if(el)el.innerHTML=val;};
+  const setText=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+  try{
+    const data=await adminRequest("/api/parent/overview?_ts="+Date.now());
+    const s=(data&&data.student)||{};
+    setHtml("parentWardDetails",'<div class="role-grid-3"><div class="role-stat"><small>Name</small><strong>'+escapeHtml(s.name||"-")+'</strong></div><div class="role-stat"><small>Register No</small><strong>'+escapeHtml(s.registerNo||s.register_no||s.collegeId||"-")+'</strong></div><div class="role-stat"><small>Department</small><strong>'+escapeHtml(s.department||"-")+'</strong></div></div>');
+    const att=(data&&data.attendance)||{};
+    const pctVal=att.percentage!=null?Number(att.percentage):(att.totalDays>0?(Number(att.presentDays||0)*100)/Number(att.totalDays):0);
+    setHtml("parentAttendanceBox",'<div class="parent-card-item">Attendance: <strong>'+escapeHtml(Number.isFinite(pctVal)?pctVal.toFixed(1)+"%":"0.0%")+'</strong></div>');
+    const marks=Array.isArray(data&&data.marks)?data.marks:[];
+    setHtml("parentMarksBox",marks.length?marks.map(m=>{const meta=getAssignmentMeta(m,s.id||"");const combA=resolveCombinedAssignment(meta.a1,meta.a2,meta.a3,m.assignment);return '<div class="parent-card-item"><strong>'+escapeHtml(m.subject||"Subject")+'</strong>: '+computeAverageOutOf50(m.internal1,m.internal2,combA).toFixed(2)+' / 50</div>'}).join(""):'<p class="empty-text">No marks yet.</p>');
+    const fines=Array.isArray(data&&data.fines)?data.fines:[];
+    const pending=fines.filter(f=>String((f&&f.status)||"PENDING").toUpperCase()==="PENDING").reduce((a,f)=>a+Number((f&&f.amount)||0),0);
+    setText("parentChildFineBadge","₹"+pending.toFixed(2)+" Pending");
+    setHtml("parentChildFineBox",fines.length?fines.map(f=>'<div class="parent-card-item">'+escapeHtml((f&&f.reason)||"Fine")+' — ₹'+Number((f&&f.amount)||0).toFixed(2)+' ('+escapeHtml((f&&f.status)||"PENDING")+')</div>').join(""):'<p class="empty-text">No fines.</p>');
+    const leaves=Array.isArray(data&&data.leaves)?data.leaves:[];
+    setHtml("parentLeavesBox",leaves.length?leaves.map(l=>{const info=resolveLeaveTrackInfo(l);return '<div class="parent-card-item"><strong>'+escapeHtml(info.f)+' → '+escapeHtml(info.t)+'</strong> <span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></div>'}).join(""):'<p class="empty-text">No leaves.</p>');
+    const queries=Array.isArray(data&&data.queries)?data.queries:[];
+    setText("parentQueriesBadge",queries.length+" Queries");
+    setHtml("parentQueriesBox",queries.length?queries.map(q=>{
+      const info=resolveQueryTrackInfo(q);
+      return '<div class="parent-card-item" style="border-left:3px solid '+(info.st==="SOLVED"?"#16805c":(info.st==="GOING"?"#2457c5":"#f59e0b"))+';">'
+        +'<div class="leave-header"><strong>'+escapeHtml(q.title||"Query")+'</strong>'
+        +'<span class="leave-status '+info.badgeClass+'">'+escapeHtml(info.badgeText)+'</span></div>'
+        +'<small style="color:var(--muted);">Category: '+escapeHtml(q.subject||"General")+(q.createdAt?' · '+escapeHtml(formatDateOnly(q.createdAt)):'')+'</small>'
+        +'<p style="margin:5px 0 4px;">'+escapeHtml(q.description||"")+'</p>'
+        +(q.facultyReply?'<div style="font-size:12px;color:#1d4ed8;"><strong>Faculty:</strong> '+escapeHtml(q.facultyReply)+'</div>':'')
+        +(q.hodReply?'<div style="font-size:12px;color:#0f5132;"><strong>HOD:</strong> '+escapeHtml(q.hodReply)+'</div>':'')
+        +'</div>';
+    }).join(""):'<p class="empty-text">No queries raised by student yet.</p>');
+    const msgs=Array.isArray(data&&data.messages)?data.messages:[];
+    const summaryReports=msgs.filter(m=>String(m?.source||"").toUpperCase()==="FACULTY_HOD");
+    setText("parentSummaryBadge",summaryReports.length+" Report(s)");
+    setHtml("parentSummaryStats",'<div class="summary-card"><small>Attendance</small><strong style="color:'+(pctVal>=75?"#16805c":"#c92a2a")+';">'+(Number.isFinite(pctVal)?pctVal.toFixed(1):"0.0")+'%</strong></div>'
+      +'<div class="summary-card"><small>Subjects Marked</small><strong>'+marks.length+'</strong></div>'
+      +'<div class="summary-card"><small>Pending Fine</small><strong style="color:'+(pending>0?"#c92a2a":"#16805c")+';">₹'+pending.toFixed(2)+'</strong></div>'
+      +'<div class="summary-card"><small>Student Queries</small><strong>'+queries.length+'</strong></div>');
+    setHtml("parentSummaryReportsBox",summaryReports.length?summaryReports.map(m=>'<div class="parent-card-item" style="border-left:3px solid #16805c;">'
+      +'<div class="leave-header"><strong>'+escapeHtml((m&&m.title)||"Student Summary")+'</strong><span class="leave-status status-approved">👩‍🏫 Faculty / HOD</span></div>'
+      +'<p style="margin:6px 0 4px;white-space:pre-wrap;">'+escapeHtml((m&&m.message)||"")+'</p>'
+      +(m&&m.hodNote?'<div style="font-size:12px;color:#0f5132;"><strong>HOD Note:</strong> '+escapeHtml(m.hodNote)+'</div>':'')
+      +'<small style="color:var(--muted);">By: '+escapeHtml((m&&m.postedBy)||"Faculty / HOD")+(m&&m.postedAt?' · '+escapeHtml(formatDateOnly(m.postedAt)):'')+'</small></div>').join(""):'<p class="empty-text">No faculty/HOD summary reports forwarded yet.</p>');
+    setHtml("parentMessagesBox",msgs.length?msgs.map(m=>{
+      const isFacultyHod=String(m?.source||"").toUpperCase()==="FACULTY_HOD";
+      return '<div class="parent-card-item" style="border-left:3px solid '+(isFacultyHod?"#16805c":"var(--brand)")+';">'
+        +'<div class="leave-header"><strong>'+escapeHtml((m&&m.title)||"Message")+'</strong>'
+        +'<span class="leave-status '+(isFacultyHod?"status-approved":"status-faculty")+'">'+(isFacultyHod?"👩‍🏫 Faculty · HOD":"📢 Announcement")+'</span></div>'
+        +'<p style="margin:6px 0 4px;white-space:pre-wrap;">'+escapeHtml((m&&m.message)||"")+'</p>'
+        +(m&&m.hodNote?'<div style="font-size:12px;color:#0f5132;"><strong>HOD Note:</strong> '+escapeHtml(m.hodNote)+'</div>':'')
+        +'<small style="color:var(--muted);">From: '+escapeHtml((m&&m.postedBy)||"Department")+(m&&m.postedAt?' · '+escapeHtml(formatDateOnly(m.postedAt)):'')+'</small></div>';
+    }).join(""):'<p class="empty-text">No messages.</p>');
+  }catch(e){
+    console.error("Failed to load parent portal:",e);
+    const msg=String(e&&e.message||"Unable to load parent overview.");
+    setParentNotice("Parent API issue: "+msg);
+    if(msg.toLowerCase().includes("login")||msg.includes("401")){
+      localStorage.removeItem("portalSession");
+    }
+  }
+}
+</script>
+</body>
+</html>
